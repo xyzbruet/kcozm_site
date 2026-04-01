@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>KCOZM — Staff Schedules</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="shortcut icon" href="../../images/favicon.png" />
+  <style>
+    :root {
+      --gold: #c8a040;
+      --gold-dk: #9a7020;
+      --gold-ddk: #7a5010;
+      --gold-lt: #fdf6e8;
+      --gold-mid: #fdf0d0;
+      --gold-glow: rgba(200, 160, 64, .18);
+      --rose: #c97b84;
+      --rose-dk: #a85560;
+      --rose-lt: #fdf0f2;
+      --ink: #18120f;
+      --ink-2: #3d3028;
+      --ink-3: #907860;
+      --ink-4: #c4b098;
+      --surface: #fff;
+      --surface-2: #faf8f6;
+      --border: #ebe5de;
+      --border-lt: #f2ede6;
+      --shadow-sm: 0 1px 6px rgba(24, 18, 12, .06);
+      --shadow: 0 2px 24px rgba(24, 18, 12, .08);
+      --shadow-md: 0 6px 32px rgba(24, 18, 12, .11);
+      --r: 14px;
+      --r-sm: 9px;
+      --t: .2s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+    body { font-family: 'DM Sans', sans-serif; background: var(--surface-2); color: var(--ink); line-height: 1.5 }
+    a { text-decoration: none }
+    .main-panel { min-width: 0; overflow-x: hidden }
+    .kc-page-content { padding: 32px 32px 48px; flex: 1; width: 100%; min-width: 0 }
+    @media(max-width:640px) { .kc-page-content { padding: 18px 16px 40px } }
+
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-10px) } to { opacity: 1; transform: none } }
+    @keyframes fadeUp   { from { opacity: 0; transform: translateY(16px)  } to { opacity: 1; transform: none } }
+    @keyframes rowIn    { from { opacity: 0; transform: translateX(-8px)  } to { opacity: 1; transform: none } }
+
+    /* Breadcrumb */
+    .kc-bc { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-3); margin-bottom: 20px; animation: fadeDown .35s ease both }
+    .kc-bc a { color: var(--gold-dk); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; transition: opacity var(--t) }
+    .kc-bc a:hover { opacity: .7 }
+    .kc-bc .sep { font-size: 9px; color: var(--ink-4) }
+
+    /* Hero */
+    .page-hero { background: linear-gradient(135deg, var(--gold-lt) 0%, rgba(200,160,64,.07) 100%); border: 1px solid rgba(200,160,64,.22); border-radius: 18px; padding: 28px 32px; margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; animation: fadeDown .4s ease both; position: relative; overflow: hidden }
+    .page-hero::before { content: ''; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(200, 160, 64, .10) 0%, transparent 70%); pointer-events: none }
+    .hero-left { display: flex; align-items: center; gap: 18px }
+    .hero-icon { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, var(--gold), var(--gold-dk)); display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff; flex-shrink: 0; box-shadow: 0 4px 16px var(--gold-glow) }
+    .hero-title { font-family: 'Playfair Display', 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1.2; margin-bottom: 4px }
+    .hero-sub { font-size: 13px; color: var(--ink-3); display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+    .hero-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ink-4) }
+    .hero-right { display: flex; gap: 10px; flex-wrap: wrap }
+
+    /* Staff Sub-Nav */
+    .staff-nav { display: flex; gap: 4px; margin-bottom: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 6px; box-shadow: var(--shadow-sm); animation: fadeDown .4s .05s ease both }
+    .snav-link { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--ink-3); text-decoration: none; transition: all var(--t); white-space: nowrap }
+    .snav-link:hover { background: var(--gold-lt); color: var(--ink-2) }
+    .snav-link.active { background: linear-gradient(135deg, var(--gold), var(--gold-dk)); color: #fff; box-shadow: 0 3px 12px var(--gold-glow) }
+
+    /* Week Navigator */
+    .week-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; animation: fadeDown .4s .1s ease both }
+    .week-title { font-family: 'Playfair Display', 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700; color: var(--ink) }
+    .week-sub { font-size: 12px; color: var(--ink-3); margin-top: 2px }
+    .week-btns { display: flex; gap: 6px; align-items: center }
+    .wbtn { width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--surface); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink-3); font-size: 13px; transition: all var(--t) }
+    .wbtn:hover { border-color: var(--gold); color: var(--gold-dk); background: var(--gold-lt) }
+    .wbtn.today { padding: 0 14px; width: auto; font-size: 12px; font-weight: 600 }
+
+    /* Stats */
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px }
+    @media(max-width:900px) { .stats-row { grid-template-columns: repeat(2, 1fr) } }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 18px 20px; position: relative; overflow: hidden; box-shadow: var(--shadow-sm); animation: fadeUp .45s ease both }
+    .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px }
+    .stat-card:nth-child(1)::before { background: linear-gradient(90deg, var(--gold), var(--gold-dk)) }
+    .stat-card:nth-child(2)::before { background: linear-gradient(90deg, #2196f3, #1565c0) }
+    .stat-card:nth-child(3)::before { background: linear-gradient(90deg, var(--rose), var(--rose-dk)) }
+    .stat-card:nth-child(4)::before { background: linear-gradient(90deg, #4caf50, #2e7d32) }
+    .stat-icon { position: absolute; right: 16px; top: 16px; width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 14px }
+    .stat-card:nth-child(1) .stat-icon { background: var(--gold-lt); color: var(--gold-dk) }
+    .stat-card:nth-child(2) .stat-icon { background: #e3f2fd; color: #1565c0 }
+    .stat-card:nth-child(3) .stat-icon { background: var(--rose-lt); color: var(--rose-dk) }
+    .stat-card:nth-child(4) .stat-icon { background: #e8f5e9; color: #2e7d32 }
+    .stat-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--ink-3); margin-bottom: 6px }
+    .stat-value { font-family: 'Playfair Display', 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1 }
+    .stat-sub { font-size: 11px; color: var(--ink-3); margin-top: 4px }
+
+    /* Schedule Card */
+    .kc-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 24px; animation: fadeUp .5s .05s ease both }
+    .card-head { padding: 20px 26px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px }
+    .head-left { display: flex; align-items: center; gap: 14px }
+    .head-icon { width: 44px; height: 44px; border-radius: 11px; background: var(--gold-lt); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0 }
+    .head-icon i { color: var(--gold-dk) }
+    .head-title { font-family: 'Playfair Display', 'Cormorant Garamond', serif; font-size: 19px; font-weight: 700; color: var(--ink) }
+    .head-sub { font-size: 12px; color: var(--ink-3); margin-top: 2px }
+    .head-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: all var(--t); border: none; white-space: nowrap; text-decoration: none }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dk)); color: #fff; box-shadow: 0 3px 12px var(--gold-glow) }
+    .btn-gold:hover { box-shadow: 0 6px 20px rgba(200, 160, 64, .42); transform: translateY(-1px); color: #fff }
+    .btn-out { background: transparent; border: 1.5px solid var(--border); color: var(--ink-2) }
+    .btn-out:hover { border-color: var(--gold); color: var(--gold-dk); background: var(--gold-lt) }
+    .btn-sm { padding: 7px 14px; font-size: 12px; border-radius: 8px }
+
+    /* Schedule Table */
+    .sched-wrap { overflow-x: auto }
+    table.sched-tbl { width: 100%; border-collapse: collapse; min-width: 700px }
+    .sched-tbl th { padding: 12px 14px; text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-3); background: var(--surface-2); border-bottom: 1px solid var(--border); white-space: nowrap }
+    .sched-tbl th:first-child { text-align: left; padding-left: 24px; min-width: 180px }
+    .sched-tbl th.today-col { background: var(--gold-lt); color: var(--gold-ddk) }
+    .sched-tbl td { padding: 10px 14px; border-bottom: 1px solid var(--border-lt); vertical-align: middle; text-align: center }
+    .sched-tbl td:first-child { text-align: left; padding-left: 24px }
+    .sched-tbl tr:last-child td { border-bottom: none }
+    .sched-tbl tbody tr:hover td { background: #fdf8f0 }
+
+    /* Staff cell */
+    .staff-cell { display: flex; align-items: center; gap: 10px }
+    .staff-av { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 700; color: #fff; flex-shrink: 0; border: 2px solid rgba(255, 255, 255, .5) }
+    .staff-name { font-weight: 600; color: var(--ink); font-size: 13px }
+    .staff-role { font-size: 11px; color: var(--ink-3); margin-top: 1px }
+
+    /* Shift block — now an anchor */
+    .shift { display: inline-flex; flex-direction: column; align-items: center; padding: 6px 10px; border-radius: 9px; cursor: pointer; min-width: 80px; transition: all var(--t); border: 1.5px solid transparent; text-decoration: none }
+    .shift:hover { transform: scale(1.04) }
+    .shift.working    { background: var(--gold-lt);  border-color: rgba(200,160,64,.30); color: var(--gold-ddk) }
+    .shift.off        { background: var(--surface-2); border-color: var(--border-lt);    color: var(--ink-4)    }
+    .shift.leave      { background: #fff3e0;          border-color: rgba(255,152,0,.25); color: #e65100        }
+    .shift.half       { background: #e3f2fd;          border-color: rgba(33,150,243,.25);color: #1565c0        }
+    .shift.today-shift.working { background: rgba(200,160,64,.18); border-color: var(--gold) }
+    .shift-time  { font-size: 11px; font-weight: 700; line-height: 1.2 }
+    .shift-type  { font-size: 9.5px; font-weight: 600; margin-top: 2px; text-transform: uppercase; letter-spacing: .5px }
+    .shift-empty { width: 80px; height: 46px; border-radius: 9px; border: 2px dashed var(--border-lt); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all var(--t); color: var(--border); text-decoration: none }
+    .shift-empty:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-lt) }
+
+    /* Hours summary */
+    .hours-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: var(--gold-lt); color: var(--gold-dk); border: 1px solid rgba(200,160,64,.25) }
+
+    /* Day header */
+    .day-hdr { display: flex; flex-direction: column; align-items: center; gap: 2px }
+    .day-name { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px }
+    .day-date { font-size: 14px; font-weight: 700; font-family: 'Playfair Display', serif; color: var(--ink); line-height: 1 }
+    .day-today .day-date { color: var(--gold-dk) }
+    .day-today .day-name { color: var(--gold-dk) }
+
+    /* Legend */
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; padding: 14px 24px; border-top: 1px solid var(--border-lt); background: var(--surface-2) }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-3) }
+    .legend-dot  { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0 }
+  </style>
+</head>
+
+<body>
+  <div class="main-panel">
+    <div class="kc-page-content">
+
+      <nav class="kc-bc">
+        <a href="../../index.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <i class="fa-solid fa-chevron-right sep"></i>
+        <a href="staff.html">Staff</a>
+        <i class="fa-solid fa-chevron-right sep"></i>
+        <span>Schedules</span>
+      </nav>
+
+      <!-- Hero -->
+      <div class="page-hero">
+        <div class="hero-left">
+          <div class="hero-icon"><i class="fa-solid fa-calendar-days"></i></div>
+          <div>
+            <div class="hero-title">Staff Schedules</div>
+            <div class="hero-sub">
+              <span>Manage weekly shifts and availability</span>
+              <span class="hero-dot"></span>
+              <span id="weekLabel">Week of Mar 10 – Mar 16, 2026</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <a class="btn" href="forms/schedule_form.html"
+            style="background:rgba(200,160,64,.15);border:1px solid rgba(200,160,64,.30);color:rgba(160,112,40,.9)">
+            <i class="fa-solid fa-plus"></i> Add Shift
+          </a>
+        </div>
+      </div>
+
+      <!-- Staff Sub-Nav -->
+      <div class="staff-nav">
+        <a class="snav-link" href="staff.html"><i class="fa-solid fa-users"></i> All Staff</a>
+        <a class="snav-link" href="staff-roles.html"><i class="fa-solid fa-shield-halved"></i> Roles</a>
+        <a class="snav-link active" href="staff-schedule.html"><i class="fa-solid fa-calendar-days"></i> Schedules</a>
+      </div>
+
+      <!-- Week Navigator -->
+      <div class="week-nav">
+        <div>
+          <div class="week-title" id="weekTitle">Week of 10 – 16 March 2026</div>
+          <div class="week-sub">Click any shift to edit · Click <i class="fa-solid fa-plus" style="font-size:10px"></i> to add a new shift</div>
+        </div>
+        <div class="week-btns">
+          <button class="wbtn" onclick="changeWeek(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="wbtn today" onclick="resetWeek()"><i class="fa-solid fa-calendar-day"></i> This Week</button>
+          <button class="wbtn" onclick="changeWeek(1)"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card" style="animation-delay:.00s">
+          <div class="stat-icon"><i class="fa-solid fa-user-check"></i></div>
+          <div class="stat-label">On Duty Today</div>
+          <div class="stat-value" id="statOnDuty">0</div>
+          <div class="stat-sub">Staff working today</div>
+        </div>
+        <div class="stat-card" style="animation-delay:.07s">
+          <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+          <div class="stat-label">Total Hours This Week</div>
+          <div class="stat-value" id="statHours">0</div>
+          <div class="stat-sub">Scheduled hours</div>
+        </div>
+        <div class="stat-card" style="animation-delay:.14s">
+          <div class="stat-icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+          <div class="stat-label">On Leave</div>
+          <div class="stat-value" id="statLeave">0</div>
+          <div class="stat-sub">Across the week</div>
+        </div>
+        <div class="stat-card" style="animation-delay:.21s">
+          <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-label">Total Staff</div>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-sub">Active employees</div>
+        </div>
+      </div>
+
+      <!-- Schedule Table -->
+      <div class="kc-card">
+        <div class="card-head">
+          <div class="head-left">
+            <div class="head-icon"><i class="fa-solid fa-calendar-week"></i></div>
+            <div>
+              <div class="head-title">Weekly Schedule</div>
+              <div class="head-sub">Click a shift to edit · Click <i class="fa-solid fa-plus" style="font-size:10px;color:var(--gold-dk)"></i> empty slots to add shifts</div>
+            </div>
+          </div>
+          <div class="head-right">
+            <select
+              style="padding:8px 12px;border:1.5px solid var(--border);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:12.5px;color:var(--ink-2);background:var(--surface);outline:none;cursor:pointer"
+              onchange="filterRole(this.value)">
+              <option value="">All Roles</option>
+              <option>Administrator</option>
+              <option>Manager</option>
+              <option>Stylist</option>
+              <option>Receptionist</option>
+            </select>
+            <button class="btn btn-gold btn-sm" onclick="KcozmAdmin.showToast('Schedule exported!','success')">
+              <i class="fa-solid fa-file-export"></i> Export
+            </button>
+          </div>
+        </div>
+
+        <div class="sched-wrap">
+          <table class="sched-tbl" id="schedTable"></table>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--gold-lt);border:1px solid rgba(200,160,64,.35)"></div> Working</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--surface-2);border:1px solid var(--border)"></div> Day Off</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#fff3e0;border:1px solid rgba(255,152,0,.25)"></div> On Leave</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#e3f2fd;border:1px solid rgba(33,150,243,.25)"></div> Half Day</div>
+          <div class="legend-item" style="margin-left:auto;font-size:12px"><i class="fa-solid fa-circle" style="color:var(--gold-dk);font-size:8px"></i> Today highlighted</div>
+        </div>
+      </div>
+
+      <!-- Staff Summary Card -->
+      <div class="kc-card">
+        <div class="card-head">
+          <div class="head-left">
+            <div class="head-icon" style="background:var(--rose-lt)"><i class="fa-solid fa-chart-bar" style="color:var(--rose-dk)"></i></div>
+            <div>
+              <div class="head-title">Weekly Hours Summary</div>
+              <div class="head-sub">Total scheduled hours per staff member this week</div>
+            </div>
+          </div>
+        </div>
+        <div id="hoursSummary" style="padding:20px 26px 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../../js/shared-components.js"></script>
+  <script>
+    KcozmAdmin.init({ activePage: 'staff-schedule', pageTitle: 'Staff Schedules', depth: '../../' });
+
+    var DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    var DAYS_FULL = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    var TODAY_DAY = 5; // Saturday (0=Mon)
+    var weekOffset = 0;
+
+    var STAFF = [
+      { id: 1, name: 'Rekha Kaur',    role: 'Sr. Makeup Artist',  color: '#c8a040', roleLabel: 'Stylist'        },
+      { id: 2, name: 'Sunita Mehta',  role: 'Hair Stylist',        color: '#c97b84', roleLabel: 'Stylist'        },
+      { id: 3, name: 'Pooja Devi',    role: 'Nail Technician',     color: '#2196f3', roleLabel: 'Stylist'        },
+      { id: 4, name: 'Anita Sharma',  role: 'Bridal Specialist',   color: '#4caf50', roleLabel: 'Stylist'        },
+      { id: 5, name: 'Raj Malhotra',  role: 'Manager',             color: '#9c27b0', roleLabel: 'Manager'        },
+      { id: 6, name: 'Priya Nair',    role: 'Receptionist',        color: '#e91e63', roleLabel: 'Receptionist'   },
+      { id: 7, name: 'Vikram Singh',  role: 'Administrator',       color: '#ff5722', roleLabel: 'Administrator'  },
+    ];
+
+    // Schedules: staffId x dayIndex → {type, start, end, note}
+    var SCHEDULES = {};
+    function key(sid, day) { return sid + '_' + day; }
+
+    // Build default schedule
+    STAFF.forEach(function(s) {
+      DAYS.forEach(function(d, di) {
+        var k = key(s.id, di);
+        if (di === 6) { SCHEDULES[k] = { type:'off', start:'', end:'', note:'' }; }
+        else if (di === 5 && s.id > 5) { SCHEDULES[k] = { type:'off', start:'', end:'', note:'' }; }
+        else if (s.id === 3 && di === 2) { SCHEDULES[k] = { type:'leave', start:'', end:'', note:'Medical leave' }; }
+        else if (s.id === 4 && di === 3) { SCHEDULES[k] = { type:'half', start:'10:00', end:'14:00', note:'' }; }
+        else { SCHEDULES[k] = { type:'working', start: s.id <= 4 ? '10:00' : '09:30', end: s.id <= 4 ? '19:00' : '18:30', note:'' }; }
+      });
+    });
+
+    // Merge any sessionStorage overrides
+    (function loadSessionData() {
+      try {
+        var saved = JSON.parse(sessionStorage.getItem('kc_schedule_data') || '[]');
+        var weekStart = getBaseMonday();
+        saved.forEach(function(entry) {
+          if (!entry.staffId || entry.day === undefined) return;
+          SCHEDULES[key(entry.staffId, entry.day)] = {
+            type: entry.type || 'working',
+            start: entry.start || '',
+            end:   entry.end   || '',
+            note:  entry.note  || ''
+          };
+        });
+      } catch(e) {}
+    })();
+
+    // Show return toast
+    (function checkToast() {
+      try {
+        var t = JSON.parse(sessionStorage.getItem('kc_schedule_toast') || 'null');
+        if (t) { sessionStorage.removeItem('kc_schedule_toast'); KcozmAdmin.showToast(t.msg, t.type); }
+      } catch(e) {}
+    })();
+
+    /* ── Build dates for current week ── */
+    function getBaseMonday() {
+      var base = new Date(2026, 2, 9); // Mon Mar 9 2026
+      base.setDate(base.getDate() + weekOffset * 7);
+      var yyyy = base.getFullYear();
+      var mm   = String(base.getMonth()+1).padStart(2,'0');
+      var dd   = String(base.getDate()).padStart(2,'0');
+      return yyyy+'-'+mm+'-'+dd;
+    }
+
+    function getWeekDates() {
+      var base = new Date(2026, 2, 9);
+      base.setDate(base.getDate() + weekOffset * 7);
+      return DAYS.map(function(d, i) {
+        var dt = new Date(base); dt.setDate(base.getDate() + i);
+        return dt;
+      });
+    }
+
+    function fmt(dt) { return dt.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()]; }
+
+    /* ── Build schedule_form URL for editing a shift ── */
+    function shiftFormUrl(staffId, dayIdx, sh) {
+      var params = new URLSearchParams({
+        staffId: staffId,
+        day:     dayIdx,
+        type:    sh.type  || 'working',
+        start:   sh.start || '10:00',
+        end:     sh.end   || '19:00',
+        note:    sh.note  || '',
+        week:    getBaseMonday()
+      });
+      return 'forms/schedule_form.html?' + params.toString();
+    }
+
+    /* ── Build schedule_form URL for a new shift ── */
+    function newShiftFormUrl(staffId, dayIdx) {
+      var params = new URLSearchParams({ staffId: staffId || '', day: dayIdx !== null ? dayIdx : '', week: getBaseMonday() });
+      return 'forms/schedule_form.html?' + params.toString();
+    }
+
+    /* ── Render ── */
+    function render() {
+      var dates = getWeekDates();
+      document.getElementById('weekLabel').textContent  = 'Week of ' + fmt(dates[0]) + ' – ' + fmt(dates[6]) + ', ' + dates[0].getFullYear();
+      document.getElementById('weekTitle').textContent  = 'Week of ' + fmt(dates[0]) + ' – ' + fmt(dates[6]) + ' ' + dates[0].getFullYear();
+
+      // Stats
+      var onDuty = 0, totalHrs = 0, onLeave = 0;
+      STAFF.forEach(function(s) {
+        var todayShift = SCHEDULES[key(s.id, TODAY_DAY)];
+        if (todayShift && todayShift.type === 'working') onDuty++;
+        if (todayShift && todayShift.type === 'leave')   onLeave++;
+        DAYS.forEach(function(d, di) {
+          var sh = SCHEDULES[key(s.id, di)];
+          if (sh && sh.type === 'working' && sh.start && sh.end) { totalHrs += Math.max(0, parseInt(sh.end) - parseInt(sh.start)); }
+          if (sh && sh.type === 'half') totalHrs += 4;
+        });
+      });
+      document.getElementById('statOnDuty').textContent = onDuty;
+      document.getElementById('statHours').textContent  = totalHrs + 'h';
+      document.getElementById('statLeave').textContent  = onLeave;
+      document.getElementById('statTotal').textContent  = STAFF.length;
+
+      // Table
+      var isCurrentWeek = weekOffset === 0;
+      var thead = '<thead><tr><th>Staff Member</th>'
+        + DAYS.map(function(d, i) {
+          var isToday = isCurrentWeek && i === TODAY_DAY;
+          return '<th class="' + (isToday ? 'today-col' : '') + '">'
+            + '<div class="day-hdr ' + (isToday ? 'day-today' : '') + '">'
+            + '<div class="day-name">' + d + '</div>'
+            + '<div class="day-date">' + dates[i].getDate() + '</div>'
+            + '</div></th>';
+        }).join('')
+        + '<th>Hours</th></tr></thead>';
+
+      var tbody = '<tbody>'
+        + STAFF.map(function(s, si) {
+          var rowHrs = 0;
+          var cells = DAYS.map(function(d, di) {
+            var isToday = isCurrentWeek && di === TODAY_DAY;
+            var sh = SCHEDULES[key(s.id, di)] || { type: 'off' };
+            if (sh.type === 'working' && sh.start && sh.end) { rowHrs += Math.max(0, parseInt(sh.end) - parseInt(sh.start)); }
+            if (sh.type === 'half') rowHrs += 4;
+
+            var cellHtml;
+            if (sh.type !== 'off') {
+              var label = sh.type === 'working' || sh.type === 'half'
+                ? (sh.start || '—') + ' – ' + (sh.end || '—')
+                : sh.type === 'leave' ? 'On Leave' : 'Day Off';
+              var typeLabel = sh.type === 'working' ? 'Working' : sh.type === 'half' ? 'Half Day' : sh.type === 'leave' ? 'Leave' : 'Off';
+              cellHtml = '<a class="shift ' + sh.type + (isToday ? ' today-shift' : '') + '" href="' + shiftFormUrl(s.id, di, sh) + '" title="' + (sh.note || 'Click to edit') + '">'
+                + '<div class="shift-time">' + label + '</div>'
+                + '<div class="shift-type">' + typeLabel + '</div>'
+                + '</a>';
+            } else {
+              cellHtml = '<a class="shift-empty" href="' + newShiftFormUrl(s.id, di) + '" title="Add shift"><i class="fa-solid fa-plus" style="font-size:12px"></i></a>';
+            }
+            return '<td>' + cellHtml + '</td>';
+          }).join('');
+
+          return '<tr style="animation:rowIn .3s ' + (si * .04) + 's ease both">'
+            + '<td>'
+            + '<div class="staff-cell">'
+            + '<div class="staff-av" style="background:' + s.color + '">'
+            + s.name.split(' ').map(function(w) { return w[0]; }).join('').substring(0, 2)
+            + '</div>'
+            + '<div><div class="staff-name">' + s.name + '</div><div class="staff-role">' + s.role + '</div></div>'
+            + '</div>'
+            + '</td>'
+            + cells
+            + '<td><span class="hours-pill"><i class="fa-solid fa-clock" style="font-size:9px"></i> ' + rowHrs + 'h</span></td>'
+            + '</tr>';
+        }).join('')
+        + '</tbody>';
+
+      document.getElementById('schedTable').innerHTML = thead + tbody;
+      renderHoursSummary();
+    }
+
+    function renderHoursSummary() {
+      document.getElementById('hoursSummary').innerHTML = STAFF.map(function(s) {
+        var hrs = 0, days = 0;
+        DAYS.forEach(function(d, di) {
+          var sh = SCHEDULES[key(s.id, di)];
+          if (!sh) return;
+          if (sh.type === 'working' && sh.start && sh.end) { hrs += Math.max(0, parseInt(sh.end) - parseInt(sh.start)); days++; }
+          if (sh.type === 'half') { hrs += 4; days++; }
+        });
+        var pct = Math.min(100, Math.round(hrs / 45 * 100));
+        return '<div style="background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:14px 16px">'
+          + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'
+          + '<div style="width:32px;height:32px;border-radius:50%;background:' + s.color + ';display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0">'
+          + s.name.split(' ').map(function(w) { return w[0]; }).join('').substring(0, 2)
+          + '</div>'
+          + '<div><div style="font-weight:600;font-size:13px;color:var(--ink)">' + s.name + '</div><div style="font-size:11px;color:var(--ink-3)">' + s.role + '</div></div>'
+          + '<div style="margin-left:auto;text-align:right">'
+          + '<div style="font-family:Playfair Display,serif;font-size:18px;font-weight:700;color:var(--ink)">' + hrs + 'h</div>'
+          + '<div style="font-size:10px;color:var(--ink-3)">' + days + ' days</div>'
+          + '</div></div>'
+          + '<div style="height:5px;background:var(--border);border-radius:5px;overflow:hidden">'
+          + '<div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,' + s.color + ',' + s.color + '99);border-radius:5px;transition:width .5s ease"></div>'
+          + '</div></div>';
+      }).join('');
+    }
+
+    render();
+
+    /* ── Week nav ── */
+    function changeWeek(dir) { weekOffset += dir; render(); }
+    function resetWeek()     { weekOffset = 0;   render(); }
+    function filterRole(role) { if (role) KcozmAdmin.showToast('Filtering by: ' + role, 'info'); }
+  </script>
+</body>
+</html>

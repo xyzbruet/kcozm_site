@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KCOZM SHOP | Premium Hair & Skin Care</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .shop-hero {
+            height: 400px;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("assets/images/shop_hero.png");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            margin-top: 135px;
+        }
+
+        .shop-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .shop-filters {
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: 1px solid #ddd;
+            background: transparent;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #111;
+            color: var(--gold-color);
+            border-color: #111;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding-bottom: 80px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Placeholder (Should be same as index) -->
+    <header class="header">
+        <div class="header-top">
+            <div class="header-top-container">
+                <div class="logo">
+                    <a href="index.html"><img src="assets/images/Final%20Logo%20Kcozm%20PNG.png" alt="KCOZM Logo" class="premium-logo" style="max-height: 60px;"></a>
+                </div>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div class="header-cta-buttons">
+                        <a href="booking.html" class="btn-top">BOOK APPOINTMENT</a>
+                        <a href="../admin_panel/index.html" class="btn-top" style="background:linear-gradient(135deg,#c8a040,#9a7020);color:#fff;">ADMIN</a>
+                        <div class="header-action-icons">
+                            <a href="cart.html" class="icon-link">
+                                <div style="position: relative;">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span class="cart-count">0</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+            </div>
+        </div>
+        <div class="header-bottom">
+            <div class="container">
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">HOME</a></li>
+                        <li><a href="about.html">ABOUT US</a></li>
+                        <li><a href="shop.html" class="active">SHOP</a></li>
+                        <li><a href="franchise.html">FRANCHISE</a></li>
+                        <li><a href="contact.html">CONTACT</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="shop-hero">
+        <div class="container">
+            <h1>KCOZM <span style="color: var(--gold-color);">SHOP</span></h1>
+            <p style="letter-spacing: 3px; text-transform: uppercase;">Premium Luxury Essentials</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="shop-filters">
+            <button class="filter-btn active">ALL PRODUCTS</button>
+            <button class="filter-btn">HAIR CARE</button>
+            <button class="filter-btn">SKIN CARE</button>
+            <button class="filter-btn">STYLING</button>
+        </div>
+
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=500&q=80" alt="Product" class="product-image">
+                    <div class="product-overlay">
+                        <button class="btn btn-primary add-to-cart-btn" data-id="p1" data-name="KCOZM Luxury Shampoo" data-price="2450" data-image="p1.jpg">ADD TO CART</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">HAIR CARE</span>
+                    <h3 class="product-title">Luxury Repair Shampoo</h3>
+                    <p class="product-price">₹2,450</p>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1571575173749-bef8ae043431?auto=format&fit=crop&w=500&q=80" alt="Product" class="product-image">
+                    <div class="product-overlay">
+                        <button class="btn btn-primary add-to-cart-btn" data-id="p2" data-name="Gold Serum" data-price="3800" data-image="p2.jpg">ADD TO CART</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">SKIN CARE</span>
+                    <h3 class="product-title">24K Gold Face Serum</h3>
+                    <p class="product-price">₹3,800</p>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1552046122-03184de85e08?auto=format&fit=crop&w=500&q=80" alt="Product" class="product-image">
+                    <div class="product-overlay">
+                        <button class="btn btn-primary add-to-cart-btn" data-id="p3" data-name="Silk Conditioner" data-price="2100" data-image="p3.jpg">ADD TO CART</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">HAIR CARE</span>
+                    <h3 class="product-title">Silk Infusion Conditioner</h3>
+                    <p class="product-price">₹2,100</p>
+                </div>
+            </div>
+
+            <!-- More products can be added here -->
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

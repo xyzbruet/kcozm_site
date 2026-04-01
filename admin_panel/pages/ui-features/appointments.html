@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>KCOZM Admin – Appointments</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="../../images/favicon.png"/>
+  <style>
+    :root {
+      --gold:#c8a040; --gold-dk:#a07828; --gold-lt:#fdf6e4; --gold-glow:rgba(200,160,64,.15);
+      --ink:#1a1410; --ink-2:#3d3028; --ink-3:#8a7060;
+      --surface:#fff; --surface-2:#f9f7f5; --border:#e8e2da;
+      --r-sm:8px; --r-md:14px; --r-lg:20px;
+      --shadow:0 2px 24px rgba(26,18,8,.08); --t:.18s ease;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'DM Sans',sans-serif;background:var(--surface-2)}
+
+    .main-panel{min-width:0;overflow-x:hidden}
+    .kc-page-content{padding:28px 28px 0;flex:1;width:100%;min-width:0}
+
+    @keyframes fadeUp  {from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    @keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+    @keyframes popIn   {from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+
+    /* Breadcrumb */
+    .kc-bc{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3);margin-bottom:22px;animation:fadeDown .4s ease both}
+    .kc-bc a{color:var(--gold);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+    .kc-bc a:hover{opacity:.75}
+    .kc-bc i{font-size:10px}
+
+    /* Stats */
+    .kc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+    @media(max-width:900px){.kc-stats{grid-template-columns:repeat(2,1fr)}}
+    .kc-stat{background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border);box-shadow:var(--shadow);padding:20px 22px;position:relative;overflow:hidden;animation:fadeUp .45s ease both}
+    .kc-stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+    .kc-stat:nth-child(1)::before{background:linear-gradient(90deg,var(--gold),var(--gold-dk))}
+    .kc-stat:nth-child(2)::before{background:linear-gradient(90deg,#4caf50,#2e7d32)}
+    .kc-stat:nth-child(3)::before{background:linear-gradient(90deg,#e91e63,#c2185b)}
+    .kc-stat:nth-child(4)::before{background:linear-gradient(90deg,#ff9800,#e65100)}
+    .kc-stat-icon{position:absolute;right:18px;top:18px;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
+    .kc-stat:nth-child(1) .kc-stat-icon{background:var(--gold-lt);color:var(--gold-dk)}
+    .kc-stat:nth-child(2) .kc-stat-icon{background:#e8f5e9;color:#2e7d32}
+    .kc-stat:nth-child(3) .kc-stat-icon{background:#fce4ec;color:#c2185b}
+    .kc-stat:nth-child(4) .kc-stat-icon{background:#fff3e0;color:#e65100}
+    .kc-stat-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink-3);margin-bottom:10px}
+    .kc-stat-val{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:800;color:var(--ink);line-height:1}
+    .kc-stat-sub{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:12px;color:var(--ink-3)}
+    .up{color:#2e7d32;font-weight:600}
+    .dn{color:#c2185b;font-weight:600}
+
+    /* View toggle */
+    .kc-view-toggle{display:flex;gap:4px;background:var(--surface-2);border-radius:10px;padding:4px;border:1px solid var(--border)}
+    .kc-view-btn{padding:7px 14px;border-radius:7px;border:none;background:transparent;font-size:12.5px;font-weight:600;color:var(--ink-3);cursor:pointer;display:flex;align-items:center;gap:6px;transition:all var(--t)}
+    .kc-view-btn.active{background:var(--surface);color:var(--gold-dk);box-shadow:0 1px 6px rgba(26,18,8,.10)}
+
+    /* Main card */
+    .kc-card{background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;animation:fadeUp .5s .05s ease both;margin-bottom:28px}
+    .kc-card-head{padding:20px 26px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+    .kc-head-left{display:flex;align-items:center;gap:14px}
+    .kc-icon-wrap{width:46px;height:46px;border-radius:var(--r-sm);background:var(--gold-lt);display:flex;align-items:center;justify-content:center}
+    .kc-icon-wrap i{color:var(--gold-dk);font-size:19px}
+    .kc-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:800;color:var(--ink)}
+    .kc-title small{display:block;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:400;color:var(--ink-3);margin-top:2px}
+    .kc-head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+    .kc-btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:#fff;border:none;padding:10px 20px;border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;box-shadow:0 4px 14px var(--gold-glow);transition:transform var(--t),box-shadow var(--t);white-space:nowrap;text-decoration:none}
+    .kc-btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(200,160,64,.40);color:#fff}
+    .kc-btn-out{padding:9px 18px;border-radius:var(--r-sm);border:1.5px solid var(--border);background:var(--surface);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all var(--t);white-space:nowrap}
+    .kc-btn-out:hover{border-color:var(--gold);color:var(--gold-dk);background:var(--gold-lt)}
+
+    /* Toolbar */
+    .kc-toolbar{padding:14px 26px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface-2)}
+    .kc-search-wrap{position:relative;flex:1;min-width:200px;max-width:300px}
+    .kc-search-wrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:13px;pointer-events:none}
+    .kc-search{width:100%;padding:9px 14px 9px 36px;border:1.5px solid var(--border);border-radius:50px;background:var(--surface);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);outline:none;transition:all var(--t)}
+    .kc-search:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-glow)}
+    .kc-search::placeholder{color:var(--ink-3)}
+    .kc-filter-tabs{display:flex;gap:4px;flex-wrap:wrap}
+    .kc-ftab{padding:7px 14px;border-radius:50px;border:1.5px solid var(--border);font-size:12.5px;font-weight:600;color:var(--ink-3);cursor:pointer;background:var(--surface);transition:all var(--t);white-space:nowrap}
+    .kc-ftab.active,.kc-ftab:hover{border-color:var(--gold);color:var(--gold-dk);background:var(--gold-lt)}
+    .kc-date-input{padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink-2);background:var(--surface);outline:none;cursor:pointer;transition:border-color var(--t)}
+    .kc-date-input:focus{border-color:var(--gold)}
+
+    /* Table */
+    .kc-tbl-wrap{overflow-x:auto}
+    table.kc-tbl{width:100%;border-collapse:collapse}
+    .kc-tbl th{padding:12px 20px;text-align:left;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink-3);background:var(--surface-2);border-bottom:1px solid var(--border);white-space:nowrap}
+    .kc-tbl th:first-child{padding-left:26px}
+    .kc-tbl th:last-child{padding-right:26px;text-align:right}
+    .kc-tbl td{padding:14px 20px;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--ink-2);vertical-align:middle;transition:background var(--t)}
+    .kc-tbl td:first-child{padding-left:26px}
+    .kc-tbl td:last-child{padding-right:26px;text-align:right}
+    .kc-tbl tr:last-child td{border-bottom:none}
+    .kc-tbl tbody tr:hover td{background:#fdf8f0;cursor:pointer}
+
+    /* Status badge */
+    .kc-status{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:50px;font-size:11.5px;font-weight:600}
+    .kc-status.confirmed{background:#e8f5e9;color:#2e7d32}
+    .kc-status.pending  {background:#fff3e0;color:#e65100}
+    .kc-status.completed{background:var(--gold-lt);color:var(--gold-dk)}
+    .kc-status.cancelled{background:#fce4ec;color:#c62828}
+    .kc-status-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+    /* Customer cell */
+    .kc-cust{display:flex;align-items:center;gap:10px}
+    .kc-av{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:700;color:#fff}
+    .kc-cn{font-weight:600;color:var(--ink);font-size:13.5px}
+    .kc-ce{font-size:11.5px;color:var(--ink-3)}
+
+    /* Time cell */
+    .kc-time-cell{display:flex;flex-direction:column}
+    .kc-time-main{font-weight:700;color:var(--ink);font-size:13.5px}
+    .kc-time-sub{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+
+    /* Service pill */
+    .kc-svc-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:50px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--ink-2)}
+
+    /* Amount */
+    .kc-amt{font-weight:700;font-size:14px;color:var(--gold-dk)}
+
+    /* Row actions */
+    .kc-row-acts{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+    .kc-row-btn{width:32px;height:32px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-3);font-size:13px;transition:all var(--t)}
+    .kc-row-btn:hover{border-color:var(--gold);color:var(--gold-dk);background:var(--gold-lt)}
+    .kc-row-btn.danger:hover{border-color:#e91e63;color:#c2185b;background:#fce4ec}
+    .kc-row-btn.ok:hover{border-color:#4caf50;color:#2e7d32;background:#e8f5e9}
+
+    /* Calendar View */
+    #calView{display:none}
+    .kc-cal-wrap{padding:20px 26px}
+    .kc-cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .kc-cal-month{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:800;color:var(--ink)}
+    .kc-cal-arrow{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-3);font-size:13px;transition:all var(--t)}
+    .kc-cal-arrow:hover{border-color:var(--gold);color:var(--gold-dk);background:var(--gold-lt)}
+    .kc-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+    .kc-cal-day-hdr{text-align:center;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink-3);padding-bottom:8px}
+    .kc-cal-cell{min-height:90px;border-radius:var(--r-md);border:1.5px solid var(--border);padding:8px;background:var(--surface);transition:all var(--t);cursor:pointer}
+    .kc-cal-cell:hover{border-color:var(--gold);background:var(--gold-lt)}
+    .kc-cal-cell.today{border-color:var(--gold);background:var(--gold-lt)}
+    .kc-cal-cell.empty{background:var(--surface-2);cursor:default}
+    .kc-cal-cell.empty:hover{border-color:var(--border);background:var(--surface-2)}
+    .kc-cal-num{font-size:12px;font-weight:700;color:var(--ink-3);margin-bottom:6px}
+    .kc-cal-cell.today .kc-cal-num{color:var(--gold-dk)}
+    .kc-cal-appt{background:var(--gold-lt);border-left:2px solid var(--gold);padding:3px 6px;border-radius:4px;font-size:10px;font-weight:600;color:var(--gold-dk);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .kc-cal-appt.pending  {background:var(--pk-lt);border-left-color:var(--pk);color:var(--pk-dk)}
+    .kc-cal-appt.confirmed{background:#e8f5e9;border-left-color:#4caf50;color:#2e7d32}
+    .kc-cal-more{font-size:10px;color:var(--ink-3);margin-top:2px}
+
+    /* Confirm modal */
+    .kc-confirm-ov{display:none;position:fixed;inset:0;background:rgba(26,18,8,.50);z-index:2000;backdrop-filter:blur(4px);align-items:center;justify-content:center}
+    .kc-confirm-ov.show{display:flex}
+    .kc-confirm-modal{background:var(--surface);border-radius:var(--r-lg);width:min(380px,95vw);padding:38px 34px 28px;text-align:center;box-shadow:0 28px 70px rgba(26,18,8,.24);animation:popIn .22s ease both}
+    .kc-conf-ring{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+    .kc-conf-ring.green{background:#e8f5e9}
+    .kc-conf-ring.green i{color:#2e7d32;font-size:26px}
+    .kc-conf-ring.red{background:#fce4ec}
+    .kc-conf-ring.red i{color:#c2185b;font-size:26px}
+    .kc-confirm-modal h5{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ink);margin-bottom:8px}
+    .kc-confirm-modal p{font-size:13.5px;color:var(--ink-3);margin-bottom:24px;line-height:1.6}
+    .kc-conf-row{display:flex;gap:10px}
+    .kc-conf-cancel{flex:1;padding:11px;border:1.5px solid var(--border);border-radius:var(--r-sm);background:var(--surface);font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:background var(--t)}
+    .kc-conf-cancel:hover{background:var(--surface-2)}
+    .kc-conf-ok{flex:1;padding:11px;border:none;border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;color:#fff;cursor:pointer;transition:opacity var(--t),transform var(--t)}
+    .kc-conf-ok:hover{opacity:.88;transform:translateY(-1px)}
+    .kc-conf-ok.green{background:linear-gradient(135deg,#4caf50,#2e7d32)}
+    .kc-conf-ok.red  {background:linear-gradient(135deg,#e91e63,#c2185b)}
+
+    /* Pagination */
+    .kc-pag{padding:16px 26px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    .kc-pag-info{font-size:13px;color:var(--ink-3)}
+    .kc-pag-btns{display:flex;gap:4px}
+    .kc-pag-btn{min-width:34px;height:34px;padding:0 10px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface);font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:all var(--t)}
+    .kc-pag-btn:hover{border-color:var(--gold);color:var(--gold-dk);background:var(--gold-lt)}
+    .kc-pag-btn.active{background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:#fff;border-color:transparent}
+  </style>
+</head>
+<body>
+  <div class="main-panel">
+    <div class="kc-page-content">
+
+      <nav class="kc-bc">
+        <a href="../../index.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Appointments</span>
+      </nav>
+
+      <!-- Stats -->
+      <div class="kc-stats">
+        <div class="kc-stat" style="animation-delay:.0s">
+          <div class="kc-stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <div class="kc-stat-label">Today's Appointments</div>
+          <div class="kc-stat-val" id="statToday">0</div>
+          <div class="kc-stat-sub"><span class="up"><i class="fa-solid fa-arrow-up"></i> 3</span>&nbsp;vs yesterday</div>
+        </div>
+        <div class="kc-stat" style="animation-delay:.07s">
+          <div class="kc-stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="kc-stat-label">Completed This Week</div>
+          <div class="kc-stat-val" id="statCompleted">0</div>
+          <div class="kc-stat-sub"><span class="up"><i class="fa-solid fa-arrow-up"></i> 8%</span>&nbsp;completion rate</div>
+        </div>
+        <div class="kc-stat" style="animation-delay:.14s">
+          <div class="kc-stat-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+          <div class="kc-stat-label">Pending Confirmation</div>
+          <div class="kc-stat-val" id="statPending">0</div>
+          <div class="kc-stat-sub" style="color:var(--pk-dk)"><i class="fa-solid fa-circle-exclamation"></i>&nbsp;Needs action</div>
+        </div>
+        <div class="kc-stat" style="animation-delay:.21s">
+          <div class="kc-stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+          <div class="kc-stat-label">Revenue This Week</div>
+          <div class="kc-stat-val">&#8377;84K</div>
+          <div class="kc-stat-sub"><span class="up"><i class="fa-solid fa-arrow-up"></i> 8.4%</span>&nbsp;vs last week</div>
+        </div>
+      </div>
+
+      <!-- Main card -->
+      <div class="kc-card">
+        <div class="kc-card-head">
+          <div class="kc-head-left">
+            <div class="kc-icon-wrap"><i class="fa-solid fa-calendar-days"></i></div>
+            <div class="kc-title">Appointments <small>Schedule &amp; manage bookings</small></div>
+          </div>
+          <div class="kc-head-right">
+            <div class="kc-view-toggle">
+              <button class="kc-view-btn active" id="listBtn" onclick="setView('list')"><i class="fa-solid fa-list"></i> List</button>
+              <button class="kc-view-btn"         id="calBtn"  onclick="setView('cal')"><i class="fa-solid fa-calendar"></i> Calendar</button>
+            </div>
+            <button class="kc-btn-out"><i class="fa-solid fa-file-export"></i> Export</button>
+            <!-- Navigate to form — same pattern as e_shop -->
+            <a href="forms/appointment_form.html" class="kc-btn-gold">
+              <i class="fa-solid fa-plus"></i> New Booking
+            </a>
+          </div>
+        </div>
+
+        <div class="kc-toolbar">
+          <div class="kc-search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" class="kc-search" id="searchInput" placeholder="Search appointments…" oninput="handleSearch(this.value)">
+          </div>
+          <div class="kc-filter-tabs" id="filterTabs">
+            <button class="kc-ftab active" data-filter="all">All</button>
+            <button class="kc-ftab" data-filter="confirmed">Confirmed</button>
+            <button class="kc-ftab" data-filter="pending">Pending</button>
+            <button class="kc-ftab" data-filter="completed">Completed</button>
+            <button class="kc-ftab" data-filter="cancelled">Cancelled</button>
+          </div>
+          <input type="date" class="kc-date-input" id="dateFilter" value="2026-03-14" onchange="render()">
+        </div>
+
+        <!-- List View -->
+        <div id="listView">
+          <div class="kc-tbl-wrap">
+            <table class="kc-tbl">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Customer</th>
+                  <th>Service</th>
+                  <th>Date &amp; Time</th>
+                  <th>Staff</th>
+                  <th>Status</th>
+                  <th>Amount</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="apptTbody"></tbody>
+            </table>
+          </div>
+          <div class="kc-pag">
+            <div class="kc-pag-info" id="pagInfo">Showing 0 appointments</div>
+            <div class="kc-pag-btns" id="pagBtns"></div>
+          </div>
+        </div>
+
+        <!-- Calendar View -->
+        <div id="calView">
+          <div class="kc-cal-wrap">
+            <div class="kc-cal-nav">
+              <button class="kc-cal-arrow"><i class="fa-solid fa-chevron-left"></i></button>
+              <div class="kc-cal-month">March 2026</div>
+              <button class="kc-cal-arrow"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="kc-cal-grid" id="calGrid"></div>
+          </div>
+        </div>
+
+      </div><!-- /kc-card -->
+    </div>
+  </div>
+
+  <!-- Confirm / Cancel Confirmation Modal -->
+  <div class="kc-confirm-ov" id="confirmOv" onclick="if(event.target===this)closeConfirm()">
+    <div class="kc-confirm-modal">
+      <div class="kc-conf-ring" id="confRing"><i id="confIcon"></i></div>
+      <h5 id="confTitle">Confirm Action?</h5>
+      <p id="confMsg">Are you sure?</p>
+      <div class="kc-conf-row">
+        <button class="kc-conf-cancel" onclick="closeConfirm()">Cancel</button>
+        <button class="kc-conf-ok" id="confOkBtn" onclick="execConfirm()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/shared-components.js"></script>
+  <script>
+    KcozmAdmin.init({ activePage:'appointments', pageTitle:'Appointments', depth:'../../' });
+
+    /* ── Seed data ── */
+    var SEED = [
+      {id:1,  name:'Priya Sharma',   phone:'9876543210', email:'priya.s@gmail.com',   service:'Bridal Hair & Makeup',    date:'2026-03-14', time:'10:00', dur:'120 min', staff:'Aisha Khan',   branch:'Pune West',      status:'confirmed', amt:8500,  notes:''},
+      {id:2,  name:'Ananya Singh',   phone:'9812345678', email:'ananya.s@gmail.com',  service:'Hair Colour + Highlights', date:'2026-03-14', time:'11:30', dur:'90 min',  staff:'Roshni Gupta', branch:'Pune West',      status:'confirmed', amt:4200,  notes:''},
+      {id:3,  name:'Meera Kapoor',   phone:'9823456789', email:'meera.k@gmail.com',   service:'Keratin Treatment',        date:'2026-03-14', time:'13:00', dur:'90 min',  staff:'Preethi Nair', branch:'Mumbai Andheri', status:'pending',   amt:6500,  notes:'Sensitive scalp'},
+      {id:4,  name:'Ritika Joshi',   phone:'9834567890', email:'ritika.j@yahoo.com',  service:'Facial & Cleanup',         date:'2026-03-14', time:'14:30', dur:'60 min',  staff:'Sonal Mehta',  branch:'Pune West',      status:'confirmed', amt:2100,  notes:''},
+      {id:5,  name:'Kavya Nair',     phone:'9845678901', email:'kavya.n@gmail.com',   service:'Nail Art',                 date:'2026-03-14', time:'15:00', dur:'45 min',  staff:'Aisha Khan',   branch:'Nagpur Central', status:'pending',   amt:1800,  notes:'French tip'},
+      {id:6,  name:'Deepa Menon',    phone:'9856789012', email:'deepa.m@gmail.com',   service:'Waxing',                   date:'2026-03-15', time:'10:00', dur:'45 min',  staff:'Sonal Mehta',  branch:'Pune West',      status:'confirmed', amt:900,   notes:''},
+      {id:7,  name:'Sunita Verma',   phone:'9867890123', email:'sunita.v@gmail.com',  service:'Bridal Package',           date:'2026-03-15', time:'11:00', dur:'180 min', staff:'Preethi Nair', branch:'Mumbai Andheri', status:'confirmed', amt:18000, notes:'Trial run first'},
+      {id:8,  name:'Pallavi Desai',  phone:'9878901234', email:'pallavi.d@gmail.com', service:'Threading',                date:'2026-03-15', time:'14:00', dur:'30 min',  staff:'Roshni Gupta', branch:'Pune West',      status:'completed', amt:350,   notes:''},
+      {id:9,  name:'Nandita Rao',    phone:'9889012345', email:'nandita.r@gmail.com', service:'Facial & Cleanup',         date:'2026-03-16', time:'10:30', dur:'60 min',  staff:'Sonal Mehta',  branch:'Nagpur Central', status:'confirmed', amt:2100,  notes:''},
+      {id:10, name:'Shalini Iyer',   phone:'9890123456', email:'shalini.i@gmail.com', service:'Hair Spa',                 date:'2026-03-16', time:'12:00', dur:'60 min',  staff:'Aisha Khan',   branch:'Pune West',      status:'cancelled', amt:2800,  notes:''},
+    ];
+
+    var stored = sessionStorage.getItem('kc_appts_data');
+    var DATA   = stored ? JSON.parse(stored) : SEED;
+    sessionStorage.setItem('kc_appts_data', JSON.stringify(DATA));
+
+    /* ── Toast on return from form ── */
+    var toastRaw = sessionStorage.getItem('kc_appts_toast');
+    if (toastRaw) {
+      try {
+        var t = JSON.parse(toastRaw);
+        sessionStorage.removeItem('kc_appts_toast');
+        setTimeout(function(){ KcozmAdmin.showToast(t.msg, t.type); }, 300);
+      } catch(e){}
+    }
+
+    var AVS = ['#c8a040','#e91e63','#2196f3','#4caf50','#9c27b0','#ff5722','#009688','#3f51b5','#795548'];
+    var activeFilter = 'all';
+    var searchQ = '';
+
+    /* ── Confirm/Cancel modal state ── */
+    var pendingAction = null, pendingId = null;
+
+    function initials(n) { return n.split(' ').map(function(w){ return w[0]; }).join('').substring(0,2).toUpperCase(); }
+
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      var d = new Date(iso + 'T00:00:00');
+      return d.toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short'});
+    }
+    function fmtTime(t) {
+      if (!t) return '—';
+      var parts = t.split(':');
+      var h = parseInt(parts[0]), m = parts[1];
+      var ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return h + ':' + m + ' ' + ampm;
+    }
+
+    function statusHtml(s) {
+      var map = {
+        confirmed: '<span class="kc-status confirmed"><span class="kc-status-dot"></span>Confirmed</span>',
+        pending:   '<span class="kc-status pending"><span class="kc-status-dot"></span>Pending</span>',
+        completed: '<span class="kc-status completed"><span class="kc-status-dot"></span>Completed</span>',
+        cancelled: '<span class="kc-status cancelled"><span class="kc-status-dot"></span>Cancelled</span>'
+      };
+      return map[s] || '';
+    }
+
+    /* ── Update stats ── */
+    function updateStats() {
+      var today = DATA.filter(function(a){ return a.date === '2026-03-14'; }).length;
+      var pend  = DATA.filter(function(a){ return a.status === 'pending'; }).length;
+      var comp  = DATA.filter(function(a){ return a.status === 'completed'; }).length;
+      document.getElementById('statToday').textContent     = today;
+      document.getElementById('statPending').textContent   = pend;
+      document.getElementById('statCompleted').textContent = comp;
+    }
+
+    /* ── Render table ── */
+    function render() {
+      var filtered = DATA.filter(function(a) {
+        var matchFilter = activeFilter === 'all' || a.status === activeFilter;
+        var matchSearch = !searchQ
+          || a.name.toLowerCase().indexOf(searchQ) >= 0
+          || a.service.toLowerCase().indexOf(searchQ) >= 0
+          || a.staff.toLowerCase().indexOf(searchQ) >= 0;
+        return matchFilter && matchSearch;
+      });
+
+      var tb = document.getElementById('apptTbody');
+      tb.innerHTML = filtered.map(function(a, i) {
+        var av = AVS[i % AVS.length];
+        return '<tr style="animation:fadeUp .3s '+(i*.04)+'s ease both">'
+          +'<td><span style="font-size:12px;color:var(--ink-3);font-weight:700">'+String(a.id).padStart(2,'0')+'</span></td>'
+          +'<td><div class="kc-cust"><div class="kc-av" style="background:'+av+'">'+initials(a.name)+'</div>'
+            +'<div><div class="kc-cn">'+a.name+'</div><div class="kc-ce">'+a.email+'</div></div></div></td>'
+          +'<td><span class="kc-svc-pill"><i class="fa-solid fa-scissors" style="font-size:10px;color:var(--gold)"></i>'+a.service+'</span></td>'
+          +'<td><div class="kc-time-cell"><div class="kc-time-main">'+fmtTime(a.time)+'</div><div class="kc-time-sub">'+fmtDate(a.date)+' &middot; '+a.dur+'</div></div></td>'
+          +'<td style="font-size:13px;color:var(--ink-2)">'+a.staff+'</td>'
+          +'<td>'+statusHtml(a.status)+'</td>'
+          +'<td><span class="kc-amt">&#8377;'+Number(a.amt).toLocaleString('en-IN')+'</span></td>'
+          +'<td><div class="kc-row-acts">'
+            +'<button class="kc-row-btn ok"     title="Confirm" onclick="openConfirm('+a.id+',\'confirm\')"><i class="fa-solid fa-check"></i></button>'
+            +'<button class="kc-row-btn"         title="Edit"    onclick="editRow('+a.id+')"><i class="fa-solid fa-pen"></i></button>'
+            +'<button class="kc-row-btn danger"  title="Cancel"  onclick="openConfirm('+a.id+',\'cancel\')"><i class="fa-solid fa-xmark"></i></button>'
+          +'</div></td>'
+        +'</tr>';
+      }).join('');
+
+      document.getElementById('pagInfo').textContent = 'Showing '+filtered.length+' appointment'+(filtered.length!==1?'s':'');
+      updateStats();
+    }
+
+    /* ── Edit → navigate to form ── */
+    function editRow(id) {
+      window.location.href = 'forms/appointment_form.html?id=' + id;
+    }
+
+    /* ── Confirm / Cancel action modal ── */
+    function openConfirm(id, action) {
+      pendingId     = id;
+      pendingAction = action;
+      var a = DATA.find(function(x){ return x.id===id; });
+      var ring   = document.getElementById('confRing');
+      var icon   = document.getElementById('confIcon');
+      var okBtn  = document.getElementById('confOkBtn');
+      var title  = document.getElementById('confTitle');
+      var msg    = document.getElementById('confMsg');
+
+      if (action === 'confirm') {
+        ring.className  = 'kc-conf-ring green';
+        icon.className  = 'fa-solid fa-circle-check';
+        title.textContent = 'Confirm Appointment?';
+        msg.textContent = (a ? '"'+a.name+'" — '+a.service : 'This appointment')+' will be marked as Confirmed.';
+        okBtn.className = 'kc-conf-ok green';
+        okBtn.textContent = 'Yes, Confirm';
+      } else {
+        ring.className  = 'kc-conf-ring red';
+        icon.className  = 'fa-solid fa-xmark-circle';
+        title.textContent = 'Cancel Appointment?';
+        msg.textContent = (a ? '"'+a.name+'" — '+a.service : 'This appointment')+' will be marked as Cancelled.';
+        okBtn.className = 'kc-conf-ok red';
+        okBtn.textContent = 'Yes, Cancel';
+      }
+      document.getElementById('confirmOv').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeConfirm() {
+      document.getElementById('confirmOv').classList.remove('show');
+      document.body.style.overflow = '';
+      pendingId = null; pendingAction = null;
+    }
+    function execConfirm() {
+      if (pendingId === null) return;
+      var a = DATA.find(function(x){ return x.id===pendingId; });
+      if (a) {
+        a.status = (pendingAction === 'confirm') ? 'confirmed' : 'cancelled';
+        sessionStorage.setItem('kc_appts_data', JSON.stringify(DATA));
+        KcozmAdmin.showToast(
+          '"'+a.name+'" appointment '+a.status+'.',
+          pendingAction === 'confirm' ? 'success' : 'info'
+        );
+      }
+      closeConfirm(); render();
+    }
+
+    /* ── Search ── */
+    function handleSearch(q) { searchQ = q.toLowerCase().trim(); render(); }
+
+    /* ── Filter tabs ── */
+    document.getElementById('filterTabs').addEventListener('click', function(e) {
+      var btn = e.target.closest('.kc-ftab');
+      if (!btn) return;
+      document.querySelectorAll('.kc-ftab').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      render();
+    });
+
+    /* ── Calendar ── */
+    function buildCal() {
+      var g = document.getElementById('calGrid');
+      g.innerHTML = '';
+      ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(function(d) {
+        g.innerHTML += '<div class="kc-cal-day-hdr">'+d+'</div>';
+      });
+      var aByDay = {
+        14:[{t:'10:00 Priya',cls:'confirmed'},{t:'11:30 Ananya',cls:'confirmed'},{t:'13:00 Meera',cls:'pending'}],
+        15:[{t:'10:00 Deepa',cls:'confirmed'},{t:'11:00 Sunita',cls:'confirmed'}],
+        16:[{t:'10:30 Nandita',cls:'confirmed'},{t:'12:00 Shalini',cls:''}],
+        18:[{t:'14:00 Kavya',cls:'pending'}],
+        20:[{t:'09:00 Priya',cls:'confirmed'},{t:'11:00 Ritika',cls:'confirmed'},{t:'15:00 Meera',cls:'pending'}]
+      };
+      for (var d = 1; d <= 31; d++) {
+        var isToday = (d === 14), apts = aByDay[d] || [];
+        var h = '<div class="kc-cal-cell'+(isToday?' today':'')+'" onclick="setView(\'list\')">'
+              +'<div class="kc-cal-num">'+d+'</div>';
+        apts.slice(0,2).forEach(function(a){ h += '<div class="kc-cal-appt '+a.cls+'">'+a.t+'</div>'; });
+        if (apts.length > 2) h += '<div class="kc-cal-more">+' + (apts.length-2) + ' more</div>';
+        g.innerHTML += h + '</div>';
+      }
+    }
+    buildCal();
+
+    /* ── View toggle ── */
+    function setView(v) {
+      document.getElementById('listView').style.display = v==='list' ? 'block' : 'none';
+      document.getElementById('calView').style.display  = v==='cal'  ? 'block' : 'none';
+      document.getElementById('listBtn').classList.toggle('active', v==='list');
+      document.getElementById('calBtn').classList.toggle('active',  v==='cal');
+    }
+
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeConfirm(); });
+
+    render();
+  </script>
+</body>
+</html>

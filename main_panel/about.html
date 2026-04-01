@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | <span class="kcozm-highlight">KCOZM</span></title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="header">
+        <!-- Top Tier -->
+        <div class="header-top">
+            <div class="header-top-container">
+                <div class="logo">
+                    <a href="index.html" style="display: inline-block; text-decoration: none;">
+                        <img src="assets/images/Final%20Logo%20Kcozm%20PNG.png" alt="KCOZM Logo" class="premium-logo" style="max-height: 60px;">
+                    </a>
+                </div>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div class="header-cta-buttons" style="margin: 0; display: flex; align-items: center; gap: 20px;">
+                        <a href="booking.html" class="btn-top">BOOK APPOINTMENT</a>
+                        <a href="../admin_panel/index.html" class="btn-top" style="background:linear-gradient(135deg,#c8a040,#9a7020);color:#fff;">ADMIN</a>
+                        <a href="salon-finder.html" class="btn-top">SALON FINDER <i
+                                class="fa-solid fa-location-dot"></i></a>
+                        
+                        <div class="header-action-icons" style="display: flex; gap: 25px; border-left: 1px solid rgba(0,0,0,0.1); padding-left: 25px;">
+                            <a href="wishlist.html" class="icon-link">
+                                <i class="fa-regular fa-heart"></i>
+                                <span class="icon-label">Wishlist</span>
+                            </a>
+                            <a href="cart.html" class="icon-link">
+                                <div style="position: relative;">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span class="cart-count">0</span>
+                                </div>
+                                <span class="icon-label">Cart</span>
+                            </a>
+                            <div class="account-wrapper">
+                                <a href="account.html" class="icon-link">
+                                    <i class="fa-regular fa-user"></i>
+                                    <span class="icon-label">Account</span>
+                                </a>
+                                <div class="account-dropdown">
+                                    <div class="dropdown-header">
+                                        <h4>Welcome</h4>
+                                        <p>To access account and manage orders</p>
+                                    </div>
+                                    <div style="padding: 0 15px 15px;">
+                                        <a href="login.html" class="auth-btn-dropdown" style="display: block; background: #111; color: var(--gold-color); text-align: center; padding: 12px; font-weight: 600; text-decoration: none; font-size: 0.8rem; border-radius: 4px; border: 1px solid #111; transition: all 0.3s; margin-bottom: 15px;">LOGIN / SIGNUP</a>
+                                        <hr style="border: none; border-top: 1px solid #eee; margin: 0;">
+                                    </div>
+                                    <a href="account.html" class="dropdown-item"><i class="fa-solid fa-user-gear"></i> My Profile</a>
+                                    <a href="orders.html" class="dropdown-item"><i class="fa-solid fa-box"></i> My Orders</a>
+                                    <a href="wishlist.html" class="dropdown-item"><i class="fa-solid fa-heart"></i> Wishlist</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+        <!-- Bottom Tier -->
+        <div class="header-bottom">
+            <div class="container">
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">HOME</a></li>
+                        <li><a href="about.html" class="active">ABOUT US</a></li>
+                        <li class="dropdown">
+                            <a href="services.html">SERVICES <i class="fa-solid fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="ladies.html">LADIES</a></li>
+                                <li><a href="gents.html">GENTS</a></li>
+                                <li><a href="bridal.html">BRIDAL</a></li>
+                                <li><a href="groom.html">GROOM</a></li>
+                                <li><a href="kids.html">KIDS</a></li>
+                            </ul>
+                        </li>                        <li><a href="shop.html">SHOP</a></li>
+                        <li><a href="franchise.html">FRANCHISE</a></li>
+                        <li><a href="contact.html">CONTACT</a></li>
+                        <li><a href="offers.html">OFFERS</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero / Breadcrumb Header -->
+    <style>
+        .page-hero {
+            overflow: hidden;
+            position: relative;
+        }
+        /* Animated Background - Sharp Revision */
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("assets/images/luxury_salon_sharp_banner_1773987353483.png");
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+            /* Subtler zoom to maintain crispness */
+            animation: slowZoom 30s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Darker overlay for better text contrast */
+        .hero-overlay {
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.45); /* Increased opacity */
+        }
+        .page-hero-content {
+            position: relative;
+            z-index: 2;
+            color: #ffffff; /* Explicit white text */
+            animation: fadeInUp 1.2s ease-out forwards;
+        }
+        .page-hero-content .page-title {
+            color: #ffffff !important;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+        .page-hero-content .breadcrumb, 
+        .page-hero-content .breadcrumb a {
+            color: rgba(255, 255, 255, 0.9) !important;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        @keyframes slowZoom {
+            0% { transform: scale(1.01); }
+            100% { transform: scale(1.08); }
+        }
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <section class="page-hero">
+        <div class="hero-overlay"></div>
+        <div class="container page-hero-content text-center reveal">
+            <h1 class="page-title" style="font-family: var(--font-serif); letter-spacing: 4px;">ABOUT US</h1>
+            <div class="breadcrumb" style="letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; opacity: 0.8;">
+                <a href="index.html">Home</a> <span>/</span> <span class="current">About Us</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founders Section -->
+    <section class="founders-section section-container reveal">
+        <style>
+            .founders-section {
+                background: linear-gradient(to bottom, #ffffff, #fdfbf7);
+                position: relative;
+            }
+            .founder-card {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: stretch;
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(15px);
+                border-radius: 0;
+                margin-bottom: 80px;
+                overflow: hidden;
+                border: 1px solid rgba(197, 160, 89, 0.2);
+                transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .founder-card:hover {
+                transform: translateY(-10px);
+                border-color: #c5a059;
+                box-shadow: 0 20px 40px rgba(197, 160, 89, 0.15);
+            }
+            .founder-image { flex: 1; min-width: 350px; position: relative; overflow: hidden; }
+            .founder-image img {
+                width: 100%; height: 100%; object-fit: cover;
+                display: block; min-height: 500px;
+                transition: transform 0.8s ease;
+            }
+            .founder-card:hover .founder-image img { transform: scale(1.05); }
+            .founder-info {
+                flex: 1.2; padding: 80px 60px; min-width: 350px;
+                display: flex; flex-direction: column; justify-content: center;
+                background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(253,251,247,0.5));
+            }
+            .founder-name { 
+                font-family: var(--font-serif); 
+                font-size: 2.8rem; 
+                color: var(--text-dark); 
+                margin-bottom: 10px; 
+                font-weight: 700;
+                letter-spacing: -1px;
+            }
+            .founder-signature {
+                font-family: 'Great Vibes', cursive;
+                color: #c5a059;
+                font-size: 1.8rem;
+                margin-bottom: 20px;
+                opacity: 0.8;
+            }
+            .founder-title { 
+                color: #c5a059; 
+                font-size: 0.8rem; 
+                letter-spacing: 4px; 
+                margin-bottom: 30px; 
+                font-weight: 600; 
+                text-transform: uppercase;
+            }
+            .founder-desc { 
+                color: #444; 
+                line-height: 2; 
+                font-size: 1.1rem; 
+                font-style: italic;
+                position: relative;
+            }
+            .founder-desc::before {
+                content: '"';
+                position: absolute;
+                top: -20px;
+                left: -30px;
+                font-size: 5rem;
+                color: rgba(197, 160, 89, 0.1);
+                font-family: var(--font-serif);
+            }
+            @media (max-width: 992px) {
+                .founder-info { padding: 50px 40px; }
+                .founder-name { font-size: 2.2rem; }
+            }
+        </style>
+        <div class="container">
+            <div class="text-center mb-50" style="margin-bottom: 80px;">
+                <p class="pre-heading" style="color: #c5a059; font-weight: 600;">THE MASTERS BEHIND <span class="kcozm-highlight">KCOZM</span></p>
+                <h2 class="section-title" style="font-family: var(--font-serif); font-size: 3.5rem;">MEET OUR FOUNDERS</h2>
+                <div class="divider"></div>
+            </div>
+            <!-- Founder 1 -->
+            <div class="founder-card reveal-left">
+                <div class="founder-image">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80" alt="First Owner">
+                </div>
+                <div class="founder-info">
+                    <h3 class="founder-name">The Visionary</h3>
+                    <div class="founder-signature">Founder Name</div>
+                    <h4 class="founder-title">Co-Founder &amp; Managing Director</h4>
+                    <p class="founder-desc">"True luxury is not just an aesthetic; it is a standard of care that transforms the spirit. At <span class="kcozm-highlight">KCOZM</span>, we have spent two decades perfecting the art of the salon experience, ensuring that every client leaves feeling like the most refined version of themselves."</p>
+                </div>
+            </div>
+            <!-- Founder 2 -->
+            <div class="founder-card zigzag reveal-right">
+                <div class="founder-info" style="order: 1;">
+                    <h3 class="founder-name">The Creative</h3>
+                    <div class="founder-signature">Partner Name</div>
+                    <h4 class="founder-title">Co-Founder &amp; Creative Art Director</h4>
+                    <p class="founder-desc">"Beauty is an evolving masterpiece. Our mission is to bridge the gap between global high-fashion and personal wearability, empowering our stylists to see hair as a canvas and every service as a signature piece of art."</p>
+                </div>
+                <div class="founder-image" style="order: 2;">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Second Owner">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The KCOZM Story -->
+    <section class="story-section section-container reveal">
+        <div class="story-bg-text" style="font-family: var(--font-serif); opacity: 0.03; font-size: 12rem;">STORY</div>
+        <div class="container text-center">
+            <h2 class="section-title" style="font-family: var(--font-serif); font-size: 3rem;">THE <span class="kcozm-highlight">KCOZM</span> STORY</h2>
+            <div class="divider"></div>
+            <p class="about-text text-center">
+                <span class="kcozm-highlight">KCOZM</span>, transforming the salon industry with luxurious salon experience. Asia’s Most Awarded Premium Salon Chain, <span class="kcozm-highlight">KCOZM</span> Salon is a one stop destination for premium hair, makeup, skin, nail & aesthetics services. Started in the year 2002 in the city beautiful Chandigarh with the main motive to provide top notch services to the clients of all walks of life. With over 23+ years of experience, 15 lakhs+ satisfied clients, 40+ successfully running salons & 2000+ well trained staff, <span class="kcozm-highlight">KCOZM</span> is providing world class salon experience.
+            </p>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section reveal">
+        <div class="container stats-container">
+            <div class="stat-item">
+                <div class="stat-number">23+</div>
+                <div class="stat-label">Years of Experience</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15L+</div>
+                <div class="stat-label">Satisfied Clients</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">40+</div>
+                <div class="stat-label">Running Salons</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2000+</div>
+                <div class="stat-label">Trained Staff</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Journey & Vision -->
+    <section class="vision-section section-container reveal" style="background-color: #fdfbf7;">
+        <div class="container">
+            <div class="vision-content text-center">
+                <p class="pre-heading" style="color: #c5a059;">BRAND JOURNEY</p>
+                <h2 class="section-title" style="font-family: var(--font-serif); font-size: 3rem;">OUR VISION</h2>
+                <div class="divider"></div>
+                <p class="about-text">
+                    Becoming Asia's Most Awarded Premium Salon Chain wasn't built overnight. It's the result of sheer dedication to providing a consistently opulent experience. Our aim is not just expansion, but maintaining the benchmark of luxury. We envision launching over <strong>100 top-class premium salons</strong> across India by the end of 2027, touching more lives and redefining beauty standards.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Philosophy Section -->
+    <section class="philosophy-section section-container reveal">
+        <style>
+            .philosophy-section {
+                background-color: #000000;
+                color: #ffffff;
+                padding: 120px 0;
+            }
+            .philosophy-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 60px;
+                align-items: center;
+            }
+            .phi-image {
+                position: relative;
+                border: 1px solid rgba(197, 160, 89, 0.3);
+                padding: 20px;
+            }
+            .phi-image img { width: 100%; height: auto; display: block; filter: grayscale(20%); }
+            .phi-content h2 { 
+                font-family: var(--font-serif); 
+                font-size: 3rem; 
+                margin-bottom: 30px; 
+                color: #ffffff;
+            }
+            .phi-content p {
+                font-size: 1.15rem;
+                line-height: 1.8;
+                margin-bottom: 30px;
+                color: rgba(255,255,255,0.8);
+            }
+            .phi-features {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+                text-align: left;
+            }
+            .phi-feat h4 { color: #c5a059; margin-bottom: 10px; font-size: 1rem; letter-spacing: 2px; }
+            .phi-feat p { font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+
+            @media (max-width: 992px) {
+                .philosophy-grid { grid-template-columns: 1fr; }
+                .phi-image { order: 2; }
+                .phi-content { order: 1; text-align: center; }
+                .phi-features { justify-content: center; }
+            }
+        </style>
+        <div class="container">
+            <div class="philosophy-grid">
+                <div class="phi-content">
+                    <p class="pre-heading" style="color: #c5a059;">THE <span class="kcozm-highlight">KCOZM</span> WAY</p>
+                    <h2>OUR PHILOSOPHY</h2>
+                    <p>At <span class="kcozm-highlight">KCOZM</span>, we don't just provide beauty services; we curate personal transformations. Our philosophy is rooted in the belief that every individual deserves a moment of absolute indulgence, guided by masters of their craft.</p>
+                    <div class="phi-features">
+                        <div class="phi-feat">
+                            <h4>MASTERY</h4>
+                            <p>Hand-selected experts with global certifications and a passion for artistic precision.</p>
+                        </div>
+                        <div class="phi-feat">
+                            <h4>LUXURY</h4>
+                            <p>An atmosphere designed to soothe the senses and elevate the ordinary into the extraordinary.</p>
+                        </div>
+                        <div class="phi-feat">
+                            <h4>INNOVATION</h4>
+                            <p>Continuously integrating the latest global trends and scientific breakthroughs in beauty.</p>
+                        </div>
+                        <div class="phi-feat">
+                            <h4>HERITAGE</h4>
+                            <p>Over two decades of excellence, awards, and hundreds of thousands of satisfied smiles.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="phi-image reveal-scale">
+                    <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=80" alt="Salon Philosophy">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Awards Section -->
+    <section class="awards-section section-container reveal" style="background-color: #ffffff; color: #111;">
+        <div class="container">
+            <div class="text-center mb-50" style="margin-bottom: 60px;">
+                <p class="pre-heading" style="color: #c5a059;">RECOGNITION OF EXCELLENCE</p>
+                <h2 class="section-title" style="font-family: var(--font-serif); font-size: 3rem; color: #111;">OUR AWARDS</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="awards-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                <!-- Award 1 -->
+                <div class="award-card" style="background: #ffffff; border: 1px solid rgba(197, 160, 89, 0.2); text-align: center; transition: all 0.4s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.05); overflow: hidden; border-radius: 4px;">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80" alt="Asia Beauty Awards 2023" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 2px solid #c5a059; display: block;">
+                    <div style="padding: 30px 20px;">
+                        <i class="fa-solid fa-trophy" style="color: #c5a059; font-size: 2rem; margin-bottom: 15px;"></i>
+                        <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #111; margin-bottom: 10px;">Best Premium Salon</h3>
+                        <p style="color: #666; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;">Asia Beauty Awards 2023</p>
+                    </div>
+                </div>
+                <!-- Award 2 -->
+                <div class="award-card" style="background: #ffffff; border: 1px solid rgba(197, 160, 89, 0.2); text-align: center; transition: all 0.4s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.05); overflow: hidden; border-radius: 4px;">
+                    <img src="https://images.unsplash.com/photo-1563291074-2bf8677ac0e5?auto=format&fit=crop&w=600&q=80" alt="Indian Salon Awards 2024" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 2px solid #c5a059; display: block;">
+                    <div style="padding: 30px 20px;">
+                        <i class="fa-solid fa-crown" style="color: #c5a059; font-size: 2rem; margin-bottom: 15px;"></i>
+                        <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #111; margin-bottom: 10px;">Luxury Salon of the Year</h3>
+                        <p style="color: #666; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;">Indian Salon Awards 2024</p>
+                    </div>
+                </div>
+                <!-- Award 3 -->
+                <div class="award-card" style="background: #ffffff; border: 1px solid rgba(197, 160, 89, 0.2); text-align: center; transition: all 0.4s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.05); overflow: hidden; border-radius: 4px;">
+                    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=600&q=80" alt="Global Style Summit 2022" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 2px solid #c5a059; display: block;">
+                    <div style="padding: 30px 20px;">
+                        <i class="fa-solid fa-medal" style="color: #c5a059; font-size: 2rem; margin-bottom: 15px;"></i>
+                        <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #111; margin-bottom: 10px;">Excellence in Styling</h3>
+                        <p style="color: #666; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;">Global Style Summit 2022</p>
+                    </div>
+                </div>
+                <!-- Award 4 -->
+                <div class="award-card" style="background: #ffffff; border: 1px solid rgba(197, 160, 89, 0.2); text-align: center; transition: all 0.4s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.05); overflow: hidden; border-radius: 4px;">
+                    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=600&q=80" alt="Dermatology & Beauty 2023" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 2px solid #c5a059; display: block;">
+                    <div style="padding: 30px 20px;">
+                        <i class="fa-solid fa-award" style="color: #c5a059; font-size: 2rem; margin-bottom: 15px;"></i>
+                        <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #111; margin-bottom: 10px;">Innovative Aesthetics</h3>
+                        <p style="color: #666; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;">Dermatology & Beauty 2023</p>
+                    </div>
+                </div>
+            </div>
+            <style>
+                .award-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(197, 160, 89, 0.15) !important; border-color: #c5a059 !important; }
+            </style>
+        </div>
+    </section>
+
+    <!-- KCOZM Experience (Videos) Section -->
+    <section class="video-section section-container reveal" style="background-color: #050505; color: #fff; padding: 120px 0;">
+        <div class="container">
+            <div class="text-center mb-50" style="margin-bottom: 60px;">
+                <p class="pre-heading" style="color: #c5a059;">STEP INTO LUXURY</p>
+                <h2 class="section-title" style="font-family: var(--font-serif); font-size: 3rem; color: #fff;"><span class="kcozm-highlight">KCOZM</span> EXPERIENCE</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="video-slider-container" id="video-slider">
+                <div class="video-slider-track" id="video-track">
+                    <!-- Video 1 -->
+                    <div class="video-slide">
+                        <div class="video-item">
+                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0&modestbranding=1&rel=0" allowfullscreen></iframe>
+                            <div class="video-caption text-center">Salon Tour: A Sanctuary of Elegance</div>
+                        </div>
+                    </div>
+                    <!-- Video 2 -->
+                    <div class="video-slide">
+                        <div class="video-item">
+                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0&modestbranding=1&rel=0" allowfullscreen></iframe>
+                            <div class="video-caption text-center">Mastery: The Art of Transformation</div>
+                        </div>
+                    </div>
+                    <!-- Video 3 -->
+                    <div class="video-slide">
+                        <div class="video-item">
+                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0&modestbranding=1&rel=0" allowfullscreen></iframe>
+                            <div class="video-caption text-center">Global Trends: Runway to Reality</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Video Navigation Dots -->
+                <div class="video-dots" id="video-dots">
+                    <div class="video-dot active" data-index="0"></div>
+                    <div class="video-dot" data-index="1"></div>
+                    <div class="video-dot" data-index="2"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section text-center" style="padding: 60px 20px; background-color: var(--dark-bg);">
+        <a href="franchise.html" class="btn btn-outline" style="border-radius: 30px; border-width: 2px;">Know About Franchise</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo footer-logo">
+                    <a href="index.html" style="display: inline-block; text-decoration: none;">
+                        <img src="assets/images/Final%20Logo%20Kcozm%20PNG.png" alt="KCOZM Logo" class="premium-logo">
+
+                    </a>
+                </div>
+                <p>Asia's Most Awarded Premium Salon Chain, setting benchmarks in the beauty and wellness industry since 2002.</p>
+            </div>
+            <div class="footer-col">
+                <h3>QUICK LINKS</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="booking.html">Booking</a></li>
+                    <li><a href="franchise.html">Franchise</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>CONTACT US</h3>
+                <p>Corporate Office: Mohali (SAS Nagar), Punjab</p>
+                <p>Mon - Sun: 10:00 AM - 8:00 PM</p>
+                <p>Email: info@kcozm.in</p>
+                <p>Phone: +91 9888514006</p>
+            </div>
+            <div class="footer-col">
+                <h3>NEWSLETTER</h3>
+                <p>Subscribe to get updates on latest offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email Address" required>
+                    <button type="submit" class="btn btn-primary small">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2024 <span class="kcozm-highlight">KCOZM</span>. All Rights Reserved. Designed for premium experience.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed Bottom Action Bar -->
+    <div class="bottom-action-bar">
+        <a href="tel:+919888514006" class="call-btn">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            Call Now
+        </a>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919888514006" class="whatsapp-float" target="_blank">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="white" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span class="wa-text">WhatsApp us</span>
+    </a>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
+

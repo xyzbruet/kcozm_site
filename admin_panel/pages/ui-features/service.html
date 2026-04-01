@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>KCOZM — Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="../../images/favicon.png"/>
+  <style>
+    :root{
+      --gold:#c8a040;--gold-dk:#9a7020;--gold-ddk:#7a5010;
+      --gold-lt:#fdf6e8;--gold-mid:#fdf0d0;--gold-glow:rgba(200,160,64,.18);
+      --rose:#c97b84;--rose-dk:#a85560;--rose-lt:#fdf0f2;
+      --ink:#18120f;--ink-2:#3d3028;--ink-3:#907860;--ink-4:#c4b098;
+      --surface:#fff;--surface-2:#faf8f6;--surface-3:#f4f0eb;
+      --border:#ebe5de;--border-lt:#f2ede6;
+      --shadow-sm:0 1px 6px rgba(24,18,12,.06);--shadow:0 2px 24px rgba(24,18,12,.08);
+      --shadow-md:0 6px 32px rgba(24,18,12,.11);--shadow-lg:0 12px 48px rgba(24,18,12,.14);
+      --r:14px;--t:.2s ease;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'DM Sans',sans-serif;background:var(--surface-2);color:var(--ink);line-height:1.5}
+    a{text-decoration:none}
+    .main-panel{min-width:0;overflow-x:hidden}
+    .kc-page-content{padding:32px 32px 48px;flex:1;width:100%;min-width:0}
+    @media(max-width:640px){.kc-page-content{padding:18px 16px 40px}}
+
+    @keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+    @keyframes fadeUp  {from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none}}
+    @keyframes popIn   {from{opacity:0;transform:scale(.94)}        to{opacity:1;transform:scale(1)}}
+    @keyframes slideIn {from{transform:translateX(100%);opacity:0}  to{transform:translateX(0);opacity:1}}
+    @keyframes rowIn   {from{opacity:0;transform:translateX(-8px)}  to{opacity:1;transform:none}}
+
+    /* ── Breadcrumb ── */
+    .kc-bc{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-3);margin-bottom:20px;animation:fadeDown .35s ease both}
+    .kc-bc a{color:var(--gold-dk);font-weight:600;display:inline-flex;align-items:center;gap:4px;transition:opacity var(--t)}
+    .kc-bc a:hover{opacity:.7}
+    .kc-bc .sep{font-size:9px;color:var(--ink-4)}
+
+    /* ── Page Hero ── */
+    .page-hero{background:linear-gradient(135deg,var(--gold-lt) 0%,rgba(201,123,132,.07) 100%);border:1px solid rgba(200,160,64,.22);border-radius:18px;padding:28px 32px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;animation:fadeDown .4s ease both;position:relative;overflow:hidden}
+    .page-hero::before{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(200,160,64,.10) 0%,transparent 70%);pointer-events:none}
+    .page-hero-left{display:flex;align-items:center;gap:18px}
+    .page-hero-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold-dk));display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;flex-shrink:0;box-shadow:0 4px 16px var(--gold-glow)}
+    .page-hero-title{font-family:'Playfair Display','Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--ink);line-height:1.2;margin-bottom:4px}
+    .page-hero-sub{font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .page-hero-sub .dot{width:4px;height:4px;border-radius:50%;background:var(--ink-4)}
+    .page-hero-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .page-hero .btn-out{background:linear-gradient(135deg,#c8a040,#9a7020);color:#fff;border:none;box-shadow:0 4px 14px rgba(200,160,64,.28)}
+    .page-hero .btn-out:hover{background:linear-gradient(135deg,#d4aa48,#a87828);box-shadow:0 6px 20px rgba(200,160,64,.42);transform:translateY(-1px);color:#fff}
+    .page-hero .btn-gold{box-shadow:0 4px 14px rgba(200,160,64,.30)}
+
+    /* ── Level Nav ── */
+    .level-nav{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:28px;box-shadow:var(--shadow-sm);animation:fadeDown .4s .05s ease both}
+    @media(max-width:600px){.level-nav{grid-template-columns:1fr}}
+    .ln-item{display:flex;flex-direction:column;padding:18px 20px;background:var(--surface);border-right:1px solid var(--border);text-decoration:none;transition:background var(--t);position:relative;overflow:hidden}
+    .ln-item:last-child{border-right:none}
+    .ln-item::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:transparent;transition:background var(--t)}
+    .ln-item.active{background:linear-gradient(135deg,rgba(200,160,64,.09),rgba(200,160,64,.04))}
+    .ln-item.active::after{background:linear-gradient(90deg,var(--gold),var(--gold-dk))}
+    .ln-item:hover:not(.active){background:var(--gold-lt)}
+    .ln-step{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:5px;margin-bottom:6px}
+    .ln-item.active .ln-step{color:var(--gold-dk)}
+    .ln-count{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--border);line-height:1;position:absolute;right:16px;top:14px}
+    .ln-item.active .ln-count{color:rgba(200,160,64,.22)}
+    .ln-name{font-family:'Playfair Display','Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:3px}
+    .ln-item.active .ln-name{color:var(--gold-dk)}
+    .ln-desc{font-size:11.5px;color:var(--ink-3)}
+
+    /* ── Stats ── */
+    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+    @media(max-width:900px){.stats-row{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:500px){.stats-row{grid-template-columns:1fr}}
+    .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;position:relative;overflow:hidden;box-shadow:var(--shadow-sm);animation:fadeUp .45s ease both;transition:box-shadow var(--t),transform var(--t)}
+    .stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+    .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+    .stat-card:nth-child(1)::before{background:linear-gradient(90deg,var(--gold),var(--gold-dk))}
+    .stat-card:nth-child(2)::before{background:linear-gradient(90deg,var(--rose),var(--rose-dk))}
+    .stat-card:nth-child(3)::before{background:linear-gradient(90deg,#2196f3,#1565c0)}
+    .stat-card:nth-child(4)::before{background:linear-gradient(90deg,#4caf50,#2e7d32)}
+    .stat-icon{position:absolute;right:18px;top:18px;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px}
+    .stat-card:nth-child(1) .stat-icon{background:var(--gold-lt);color:var(--gold-dk)}
+    .stat-card:nth-child(2) .stat-icon{background:var(--rose-lt);color:var(--rose-dk)}
+    .stat-card:nth-child(3) .stat-icon{background:#e3f2fd;color:#1565c0}
+    .stat-card:nth-child(4) .stat-icon{background:#e8f5e9;color:#2e7d32}
+    .stat-label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--ink-3);margin-bottom:8px}
+    .stat-value{font-family:'Playfair Display','Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1}
+    .stat-sub{font-size:11.5px;color:var(--ink-3);margin-top:6px}
+    .up{color:#2e7d32;font-weight:600}
+
+    /* ── Card ── */
+    .kc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:28px;animation:fadeUp .5s .05s ease both}
+    .card-head{padding:22px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+    .head-left{display:flex;align-items:center;gap:14px}
+    .head-icon{width:48px;height:48px;border-radius:12px;background:var(--gold-lt);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .head-icon i{color:var(--gold-dk)}
+    .head-title{font-family:'Playfair Display','Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--ink)}
+    .head-sub{font-size:12px;color:var(--ink-3);margin-top:3px}
+    .head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+    /* ── Buttons ── */
+    .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all var(--t);border:none;white-space:nowrap;text-decoration:none}
+    .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:#fff;box-shadow:0 3px 12px var(--gold-glow)}
+    .btn-gold:hover{box-shadow:0 6px 20px rgba(200,160,64,.42);transform:translateY(-1px);color:#fff}
+    .btn-out{background:transparent;border:1.5px solid var(--border);color:var(--ink-2)}
+    .btn-out:hover{border-color:var(--gold);color:var(--gold-dk);background:var(--gold-lt)}
+
+    /* ── Search ── */
+    .search-wrap{position:relative}
+    .search-wrap i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:12px;pointer-events:none}
+    .search-input{padding:9px 16px 9px 36px;border:1.5px solid var(--border);border-radius:50px;background:var(--surface-2);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);width:220px;outline:none;transition:all var(--t)}
+    .search-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-glow);background:#fff;width:260px}
+    .search-input::placeholder{color:var(--ink-3)}
+
+    /* ── Tabs ── */
+    .tab-nav{display:flex;padding:0 28px;border-bottom:1px solid var(--border);background:var(--surface-2);gap:0;overflow-x:auto}
+    .tab-link{padding:13px 18px;font-size:13px;font-weight:600;color:var(--ink-3);border:none;background:transparent;cursor:pointer;position:relative;transition:color var(--t);white-space:nowrap;display:flex;align-items:center;gap:7px}
+    .tab-link .tc{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:20px;background:var(--border);color:var(--ink-3);transition:all var(--t)}
+    .tab-link::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2.5px;background:var(--gold);border-radius:2px 2px 0 0;transform:scaleX(0);transition:transform .2s}
+    .tab-link.active{color:var(--gold-dk)}
+    .tab-link.active::after{transform:scaleX(1)}
+    .tab-link.active .tc{background:var(--gold-lt);color:var(--gold-dk)}
+    .tab-pane{display:none}
+    .tab-pane.active{display:block}
+
+    /* ── Table ── */
+    .tbl-wrap{overflow-x:auto}
+    table.tbl{width:100%;border-collapse:collapse}
+    .tbl th{padding:12px 20px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--ink-3);background:var(--surface-2);border-bottom:1px solid var(--border);white-space:nowrap}
+    .tbl th:first-child{padding-left:28px}
+    .tbl th:last-child{padding-right:28px;text-align:right}
+    .tbl td{padding:14px 20px;border-bottom:1px solid var(--border-lt);font-size:13.5px;color:var(--ink-2);vertical-align:middle;transition:background var(--t)}
+    .tbl td:first-child{padding-left:28px}
+    .tbl td:last-child{padding-right:28px;text-align:right}
+    .tbl tr:last-child td{border-bottom:none}
+    .tbl tbody tr{animation:rowIn .3s ease both}
+    .tbl tbody tr:hover td{background:#fdf8f0}
+    .serial{width:32px;height:32px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ink-3)}
+    .thumb{width:56px;height:46px;border-radius:10px;object-fit:cover;border:1px solid var(--border);display:block}
+    .thumb-ph{width:56px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--gold-lt),rgba(201,123,132,.12));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold-dk);font-size:16px}
+    .svc-name{font-weight:600;color:var(--ink);font-size:13.5px}
+    .svc-sub{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+    .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px}
+    .badge.gold  {background:var(--gold-lt);color:var(--gold-dk)}
+    .badge.rose  {background:var(--rose-lt);color:var(--rose-dk)}
+    .badge.blue  {background:#e3f2fd;color:#1565c0}
+    .badge.green {background:#e8f5e9;color:#2e7d32}
+    .price-val{font-family:'Playfair Display','Cormorant Garamond',serif;font-size:16px;font-weight:700;color:var(--gold-dk)}
+    .duration{font-size:12px;color:var(--ink-3);margin-top:2px;display:flex;align-items:center;gap:4px}
+
+    /* Toggle switch */
+    .sw{position:relative;width:38px;height:22px;display:inline-block}
+    .sw input{opacity:0;width:0;height:0;position:absolute}
+    .sw-track{display:block;width:38px;height:22px;border-radius:22px;background:var(--border);cursor:pointer;transition:background var(--t);position:relative}
+    .sw input:checked+.sw-track{background:var(--gold)}
+    .sw-track::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform var(--t);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+    .sw input:checked+.sw-track::after{transform:translateX(16px)}
+
+    /* Row actions */
+    .row-acts{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+    .act{width:33px;height:33px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12.5px;color:var(--ink-3);transition:all var(--t);text-decoration:none}
+    .act:hover{transform:scale(1.08)}
+    .act.view:hover{background:#e3f2fd;border-color:#90caf9;color:#1565c0}
+    .act.edit:hover{background:#e8f5e9;border-color:#a5d6a7;color:#2e7d32}
+    .act.del:hover {background:#fce4ec;border-color:#f48fb1;color:#c62828}
+
+    /* ── Empty ── */
+    .empty-state{padding:64px 20px;text-align:center;display:none}
+    .empty-ring{width:80px;height:80px;border-radius:50%;background:var(--gold-lt);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+    .empty-ring i{color:var(--gold-dk);font-size:30px;opacity:.5}
+    .empty-state h6{font-family:'Playfair Display','Cormorant Garamond',serif;font-size:20px;color:var(--ink);margin-bottom:8px}
+    .empty-state p{font-size:13px;color:var(--ink-3)}
+
+    /* ── Pagination ── */
+    .pag{padding:16px 28px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    .pag-info{font-size:13px;color:var(--ink-3)}
+    .pag-btns{display:flex;gap:4px}
+    .pag-btn{min-width:34px;height:34px;padding:0 10px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface);font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:all var(--t)}
+    .pag-btn:hover{border-color:var(--gold);color:var(--gold-dk);background:var(--gold-lt)}
+    .pag-btn.active{background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:#fff;border-color:transparent}
+
+    /* ── View Drawer ── */
+    .overlay{position:fixed;inset:0;background:rgba(24,18,12,.52);backdrop-filter:blur(6px);z-index:9000;display:none;justify-content:flex-end}
+    .overlay.show{display:flex}
+    .drawer{width:440px;max-width:95vw;height:100vh;background:var(--surface);box-shadow:-10px 0 48px rgba(24,18,12,.18);display:flex;flex-direction:column;animation:slideIn .3s cubic-bezier(.22,.68,0,1.05)}
+    .drawer-head{padding:22px 24px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--gold-lt)}
+    .drawer-icon{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-dk));display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;flex-shrink:0}
+    .drawer-title{font-family:'Playfair Display','Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--ink)}
+    .drawer-sub-lbl{font-size:12px;color:var(--ink-3);margin-top:2px}
+    .drawer-close{width:36px;height:36px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface);color:var(--ink-3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all var(--t);flex-shrink:0}
+    .drawer-close:hover{border-color:var(--rose);color:var(--rose-dk);background:var(--rose-lt)}
+    .drawer-body{flex:1;overflow-y:auto;padding:24px}
+    .dw-banner{width:100%;height:150px;border-radius:14px;background:linear-gradient(135deg,var(--gold-lt),rgba(201,123,132,.15));display:flex;align-items:center;justify-content:center;font-size:56px;color:var(--gold-dk);margin-bottom:22px;border:1px solid var(--border);overflow:hidden}
+    .dw-banner img{width:100%;height:100%;object-fit:cover}
+    .dw-row{display:flex;gap:0;padding:14px 0;border-bottom:1px solid var(--border)}
+    .dw-row:last-child{border-bottom:none}
+    .dw-lbl{width:130px;flex-shrink:0;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-3);padding-top:3px;display:flex;align-items:flex-start;gap:6px}
+    .dw-lbl i{margin-top:2px;color:var(--gold)}
+    .dw-val{flex:1;font-size:14px;color:var(--ink);font-weight:500;line-height:1.5}
+    .drawer-foot{padding:18px 24px;border-top:1px solid var(--border);display:flex;gap:10px;background:var(--surface-2)}
+
+    /* ── Delete Modal ── */
+    .del-overlay{position:fixed;inset:0;background:rgba(24,18,12,.55);backdrop-filter:blur(6px);z-index:9100;display:none;align-items:center;justify-content:center}
+    .del-overlay.show{display:flex}
+    .modal{background:var(--surface);border-radius:20px;padding:40px 36px 30px;width:100%;max-width:380px;text-align:center;box-shadow:0 32px 80px rgba(24,18,12,.26);animation:popIn .22s ease both}
+    .modal-ring{width:68px;height:68px;border-radius:50%;background:var(--rose-lt);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+    .modal-ring i{color:var(--rose-dk);font-size:28px}
+    .modal h5{font-family:'Playfair Display','Cormorant Garamond',serif;font-size:22px;color:var(--ink);margin-bottom:10px}
+    .modal p{font-size:13.5px;color:var(--ink-3);margin-bottom:26px;line-height:1.6}
+    .modal-row{display:flex;gap:10px}
+    .m-cancel{flex:1;padding:11px;border:1.5px solid var(--border);border-radius:10px;background:var(--surface);font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:background var(--t)}
+    .m-cancel:hover{background:var(--surface-2)}
+    .m-confirm{flex:1;padding:11px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--rose),var(--rose-dk));font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(201,123,132,.30);transition:opacity var(--t),transform var(--t)}
+    .m-confirm:hover{opacity:.88;transform:translateY(-1px)}
+  </style>
+</head>
+<body>
+  <div class="main-panel">
+    <div class="kc-page-content">
+
+      <nav class="kc-bc">
+        <a href="../../index.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <i class="fa-solid fa-chevron-right sep"></i>
+        <a href="categorylist.html">Categories</a>
+        <i class="fa-solid fa-chevron-right sep"></i>
+        <a href="service_categories.html">Sub-Categories</a>
+        <i class="fa-solid fa-chevron-right sep"></i>
+        <span>Services</span>
+      </nav>
+
+      <!-- Page Hero -->
+      <div class="page-hero">
+        <div class="page-hero-left">
+          <div class="page-hero-icon"><i class="fa-solid fa-scissors"></i></div>
+          <div>
+            <div class="page-hero-title">Services Management</div>
+            <div class="page-hero-sub">
+              <span>Manage all individual services</span>
+              <span class="dot"></span>
+              <span>Level 3 of 3</span>
+              <span class="dot"></span>
+              <span id="heroCount">0 services</span>
+            </div>
+          </div>
+        </div>
+        <div class="page-hero-right">
+          <a href="categorylist.html" class="btn btn-out"><i class="fa-solid fa-folder"></i> Categories</a>
+          <a href="service_categories.html" class="btn btn-out"><i class="fa-solid fa-folder-open"></i> Sub-Categories</a>
+        </div>
+      </div>
+
+      <!-- Level Nav -->
+      <div class="level-nav">
+        <a class="ln-item" href="categorylist.html">
+          <span class="ln-count">4</span>
+          <div class="ln-step"><i class="fa-solid fa-folder"></i> Level 1</div>
+          <div class="ln-name">Categories</div>
+          <div class="ln-desc">Ladies, Gents, Bridal, Kids</div>
+        </a>
+        <a class="ln-item" href="service_categories.html">
+          <span class="ln-count">16</span>
+          <div class="ln-step"><i class="fa-solid fa-folder-open"></i> Level 2</div>
+          <div class="ln-name">Sub-Categories</div>
+          <div class="ln-desc">Facials, Hair Styling, Beard…</div>
+        </a>
+        <a class="ln-item active" href="service.html">
+          <span class="ln-count" id="lnCount">0</span>
+          <div class="ln-step"><i class="fa-solid fa-scissors"></i> Level 3 — You are here</div>
+          <div class="ln-name">Services</div>
+          <div class="ln-desc">Gold Facial, Keratin, Bridal Makeup…</div>
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card" style="animation-delay:.00s">
+          <div class="stat-icon"><i class="fa-solid fa-scissors"></i></div>
+          <div class="stat-label">Total Services</div>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-sub">Across 4 categories</div>
+        </div>
+        <div class="stat-card" style="animation-delay:.07s">
+          <div class="stat-icon"><i class="fa-solid fa-venus"></i></div>
+          <div class="stat-label">Ladies Services</div>
+          <div class="stat-value" id="statLadies">0</div>
+          <div class="stat-sub" style="color:var(--rose-dk)"><i class="fa-solid fa-fire"></i> Most popular</div>
+        </div>
+        <div class="stat-card" style="animation-delay:.14s">
+          <div class="stat-icon"><i class="fa-solid fa-mars"></i></div>
+          <div class="stat-label">Gents Services</div>
+          <div class="stat-value" id="statGents">0</div>
+          <div class="stat-sub" style="color:#1565c0"><i class="fa-solid fa-arrow-up"></i> Growing</div>
+        </div>
+        <div class="stat-card" style="animation-delay:.21s">
+          <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <div class="stat-label">Active Bookings</div>
+          <div class="stat-value">142</div>
+          <div class="stat-sub"><span class="up"><i class="fa-solid fa-arrow-up"></i> 18%</span> this month</div>
+        </div>
+      </div>
+
+      <!-- Main Card -->
+      <div class="kc-card">
+        <div class="card-head">
+          <div class="head-left">
+            <div class="head-icon"><i class="fa-solid fa-scissors"></i></div>
+            <div>
+              <div class="head-title">Services Management</div>
+              <div class="head-sub">Manage categories, sub-categories &amp; individual services</div>
+            </div>
+          </div>
+          <div class="head-right">
+            <div class="search-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" class="search-input" id="svcSearch" placeholder="Search services…" oninput="handleSearch(this.value)">
+            </div>
+            <!-- Navigate to form page — same pattern as e_shop -->
+            <a href="forms/service_form.html" class="btn btn-gold">
+              <i class="fa-solid fa-plus"></i> Add Service
+            </a>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tab-nav">
+          <button class="tab-link active" data-tab="all">All Services <span class="tc" id="cnt-all">0</span></button>
+          <button class="tab-link" data-tab="ladies"><i class="fa-solid fa-venus" style="font-size:11px"></i> Ladies <span class="tc" id="cnt-ladies">0</span></button>
+          <button class="tab-link" data-tab="gents"><i class="fa-solid fa-mars" style="font-size:11px"></i> Gents <span class="tc" id="cnt-gents">0</span></button>
+          <button class="tab-link" data-tab="bridal"><i class="fa-solid fa-heart" style="font-size:11px"></i> Bridal <span class="tc" id="cnt-bridal">0</span></button>
+          <button class="tab-link" data-tab="kids"><i class="fa-solid fa-child" style="font-size:11px"></i> Kids <span class="tc" id="cnt-kids">0</span></button>
+        </div>
+
+        <!-- Tab Panes -->
+        <div class="tab-pane active" id="pane-all">
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr>
+                <th style="width:52px">#</th>
+                <th style="width:72px">Banner</th>
+                <th>Service Name</th>
+                <th>Category</th>
+                <th>Sub-Category</th>
+                <th>Price</th>
+                <th>Duration</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr></thead>
+              <tbody id="tbody-all"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="empty-all">
+            <div class="empty-ring"><i class="fa-solid fa-scissors"></i></div>
+            <h6>No services yet</h6>
+            <p>Click <strong>Add Service</strong> to create your first.</p>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="pane-ladies">
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Banner</th><th>Service Name</th><th>Sub-Category</th><th>Price</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead><tbody id="tbody-ladies"></tbody></table></div>
+          <div class="empty-state" id="empty-ladies"><div class="empty-ring"><i class="fa-solid fa-venus"></i></div><h6>No Ladies services</h6><p>Add ladies services to see them here.</p></div>
+        </div>
+        <div class="tab-pane" id="pane-gents">
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Banner</th><th>Service Name</th><th>Sub-Category</th><th>Price</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead><tbody id="tbody-gents"></tbody></table></div>
+          <div class="empty-state" id="empty-gents"><div class="empty-ring"><i class="fa-solid fa-mars"></i></div><h6>No Gents services</h6><p>Add gents services to see them here.</p></div>
+        </div>
+        <div class="tab-pane" id="pane-bridal">
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Banner</th><th>Service Name</th><th>Sub-Category</th><th>Price</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead><tbody id="tbody-bridal"></tbody></table></div>
+          <div class="empty-state" id="empty-bridal"><div class="empty-ring"><i class="fa-solid fa-heart"></i></div><h6>No Bridal services</h6><p>Add bridal services to see them here.</p></div>
+        </div>
+        <div class="tab-pane" id="pane-kids">
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Banner</th><th>Service Name</th><th>Sub-Category</th><th>Price</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead><tbody id="tbody-kids"></tbody></table></div>
+          <div class="empty-state" id="empty-kids"><div class="empty-ring"><i class="fa-solid fa-child"></i></div><h6>No Kids services</h6><p>Add kids services to see them here.</p></div>
+        </div>
+
+        <div class="pag">
+          <div class="pag-info" id="pagInfo">Showing all services</div>
+          <div class="pag-btns" id="pagBtns"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- View Drawer -->
+  <div class="overlay" id="viewOverlay" onclick="if(event.target===this)closeView()">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="drawer-icon"><i class="fa-solid fa-scissors"></i></div>
+          <div>
+            <div class="drawer-title" id="drawerTitle">Service Details</div>
+            <div class="drawer-sub-lbl" id="drawerSub">View full information</div>
+          </div>
+        </div>
+        <button class="drawer-close" onclick="closeView()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot">
+        <button class="btn btn-out" style="flex:1" onclick="closeView()">Close</button>
+        <button class="btn btn-gold" style="flex:1" id="drawerEditBtn"><i class="fa-solid fa-pen-to-square"></i> Edit Service</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <div class="del-overlay" id="delOverlay">
+    <div class="modal">
+      <div class="modal-ring"><i class="fa-solid fa-trash-can"></i></div>
+      <h5>Delete Service?</h5>
+      <p>This service will be permanently removed. All related bookings will remain unaffected.</p>
+      <div class="modal-row">
+        <button class="m-cancel" onclick="closeDelModal()">Cancel</button>
+        <button class="m-confirm" onclick="confirmDelete()">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/shared-components.js"></script>
+  <script>
+    KcozmAdmin.init({ activePage:'services', pageTitle:'Services', depth:'../../' });
+
+    /* ── Seed data ── */
+    var SEED = [
+      {id:1,  name:'Bridal Full Makeup',       cat:'bridal', sub:'Full Bridal',  price:8500, duration:'180 min', status:true,  image:''},
+      {id:2,  name:'Gold Facial',              cat:'ladies', sub:'Facials',      price:1800, duration:'60 min',  status:true,  image:''},
+      {id:3,  name:'Hair Colour + Highlights', cat:'ladies', sub:'Hair Styling', price:3500, duration:'90 min',  status:true,  image:''},
+      {id:4,  name:'Manicure & Pedicure',      cat:'ladies', sub:'Nail Care',    price:950,  duration:'60 min',  status:true,  image:''},
+      {id:5,  name:'Saree Draping',            cat:'ladies', sub:'Styling',      price:600,  duration:'30 min',  status:true,  image:''},
+      {id:6,  name:'Keratin Treatment',        cat:'ladies', sub:'Hair Styling', price:4500, duration:'120 min', status:true,  image:''},
+      {id:7,  name:'Bridal Trial Makeup',      cat:'bridal', sub:'Pre-Bridal',   price:4000, duration:'120 min', status:false, image:''},
+      {id:8,  name:'Haircut',                  cat:'gents',  sub:'Hair',         price:300,  duration:'30 min',  status:true,  image:''},
+      {id:9,  name:'Beard Grooming',           cat:'gents',  sub:'Beard',        price:250,  duration:'20 min',  status:true,  image:''},
+      {id:10, name:'Head Massage',             cat:'gents',  sub:'Head Massage', price:500,  duration:'45 min',  status:true,  image:''},
+      {id:11, name:'Clean Shave',              cat:'gents',  sub:'Shaving',      price:150,  duration:'15 min',  status:true,  image:''},
+      {id:12, name:'Diamond Facial',           cat:'ladies', sub:'Facials',      price:2500, duration:'75 min',  status:true,  image:''},
+      {id:13, name:'Mehndi Application',       cat:'ladies', sub:'Mehendi',      price:800,  duration:'60 min',  status:true,  image:''},
+      {id:14, name:'Reception Makeup',         cat:'bridal', sub:'Reception',    price:6000, duration:'150 min', status:true,  image:''},
+      {id:15, name:'Engagement Makeup',        cat:'bridal', sub:'Engagement',   price:4500, duration:'120 min', status:true,  image:''},
+      {id:16, name:'Kids Haircut',             cat:'kids',   sub:'Haircut',      price:200,  duration:'20 min',  status:true,  image:''},
+      {id:17, name:'Nail Art',                 cat:'ladies', sub:'Nail Care',    price:600,  duration:'45 min',  status:true,  image:''},
+      {id:18, name:'Waxing (Full Body)',       cat:'ladies', sub:'Waxing',       price:1200, duration:'60 min',  status:true,  image:''},
+    ];
+
+    /* ── Load from sessionStorage (returns from form) ── */
+    var stored = sessionStorage.getItem('kc_services_data');
+    var DATA   = stored ? JSON.parse(stored) : SEED;
+    sessionStorage.setItem('kc_services_data', JSON.stringify(DATA));
+
+    /* ── Toast on return from form ── */
+    var toastRaw = sessionStorage.getItem('kc_services_toast');
+    if (toastRaw) {
+      try {
+        var t = JSON.parse(toastRaw);
+        sessionStorage.removeItem('kc_services_toast');
+        setTimeout(function(){ KcozmAdmin.showToast(t.msg, t.type); }, 300);
+      } catch(e){}
+    }
+
+    var CAT_META = {
+      ladies: {label:'Ladies', badgeCls:'rose', icon:'fa-venus'},
+      gents:  {label:'Gents',  badgeCls:'blue', icon:'fa-mars'},
+      bridal: {label:'Bridal', badgeCls:'gold', icon:'fa-heart'},
+      kids:   {label:'Kids',   badgeCls:'green',icon:'fa-child'}
+    };
+
+    var pendingDelId = null;
+
+    function catBadge(c) {
+      var m = CAT_META[c] || CAT_META.ladies;
+      return '<span class="badge '+m.badgeCls+'"><i class="fa-solid '+m.icon+'" style="font-size:9px"></i> '+m.label+'</span>';
+    }
+
+    function swToggle(id, chk) {
+      return '<label class="sw"><input type="checkbox"'+(chk?' checked':'')+' onchange="toggleStatus('+id+',this.checked)"><span class="sw-track"></span></label>';
+    }
+
+    function toggleStatus(id, val) {
+      var s = DATA.find(function(x){ return x.id===id; });
+      if (s) { s.status = val; sessionStorage.setItem('kc_services_data', JSON.stringify(DATA)); }
+      KcozmAdmin.showToast(val ? 'Service activated' : 'Service deactivated', val ? 'success' : 'info');
+    }
+
+    /* ── Edit row → navigate to form ── */
+    function editRow(id) {
+      window.location.href = 'forms/service_form.html?id=' + id;
+    }
+
+    /* ── Render a tab ── */
+    function renderTab(cat) {
+      var data = cat === 'all' ? DATA : DATA.filter(function(s){ return s.cat === cat; });
+      var tbody = document.getElementById('tbody-'+cat);
+      var empty = document.getElementById('empty-'+cat);
+      var showCat = (cat === 'all');
+
+      if (!data.length) {
+        tbody.innerHTML = ''; empty.style.display = 'block'; return;
+      }
+      empty.style.display = 'none';
+
+      tbody.innerHTML = data.map(function(s, i) {
+        var thumb = s.image
+          ? '<img class="thumb" src="'+s.image+'" alt="'+s.name+'">'
+          : '<div class="thumb-ph"><i class="fa-solid '+(CAT_META[s.cat]||CAT_META.ladies).icon+'"></i></div>';
+
+        return '<tr style="animation-delay:'+(i*.04)+'s">'
+          +'<td><span class="serial">'+String(i+1).padStart(2,'0')+'</span></td>'
+          +'<td>'+thumb+'</td>'
+          +'<td><div class="svc-name">'+s.name+'</div><div class="svc-sub">'+s.sub+'</div></td>'
+          +(showCat ? '<td>'+catBadge(s.cat)+'</td>' : '')
+          +'<td><span style="font-size:13px;color:var(--ink-3)">'+s.sub+'</span></td>'
+          +'<td><div class="price-val">&#8377;'+Number(s.price).toLocaleString('en-IN')+'</div></td>'
+          +'<td><div class="duration"><i class="fa-regular fa-clock"></i>'+s.duration+'</div></td>'
+          +'<td>'+swToggle(s.id, s.status)+'</td>'
+          +'<td><div class="row-acts">'
+            +'<button class="act view" title="View"   onclick="openView('+s.id+')"><i class="fa-solid fa-eye"></i></button>'
+            +'<button class="act edit" title="Edit"   onclick="editRow('+s.id+')"><i class="fa-solid fa-pen"></i></button>'
+            +'<button class="act del"  title="Delete" onclick="openDelModal('+s.id+')"><i class="fa-solid fa-trash"></i></button>'
+          +'</div></td>'
+        +'</tr>';
+      }).join('');
+    }
+
+    /* ── Refresh all counters + tabs ── */
+    function refreshAll() {
+      ['all','ladies','gents','bridal','kids'].forEach(renderTab);
+
+      var tot    = DATA.length;
+      var ladies = DATA.filter(function(s){ return s.cat==='ladies'; }).length;
+      var gents  = DATA.filter(function(s){ return s.cat==='gents'; }).length;
+      var bridal = DATA.filter(function(s){ return s.cat==='bridal'; }).length;
+      var kids   = DATA.filter(function(s){ return s.cat==='kids'; }).length;
+
+      document.getElementById('cnt-all').textContent    = tot;
+      document.getElementById('cnt-ladies').textContent = ladies;
+      document.getElementById('cnt-gents').textContent  = gents;
+      document.getElementById('cnt-bridal').textContent = bridal;
+      document.getElementById('cnt-kids').textContent   = kids;
+      document.getElementById('statTotal').textContent  = tot;
+      document.getElementById('statLadies').textContent = ladies;
+      document.getElementById('statGents').textContent  = gents;
+      document.getElementById('pagInfo').textContent    = 'Showing '+tot+' service'+(tot!==1?'s':'');
+      document.getElementById('heroCount').textContent  = tot+' service'+(tot!==1?'s':'');
+      document.getElementById('lnCount').textContent    = tot;
+
+      /* Simple pagination buttons (static demo — extend as needed) */
+      var pages = Math.max(1, Math.ceil(tot / 10));
+      var btns  = '';
+      btns += '<button class="pag-btn">&#8249;</button>';
+      for (var p = 1; p <= Math.min(pages, 5); p++) {
+        btns += '<button class="pag-btn'+(p===1?' active':'')+'">'+p+'</button>';
+      }
+      btns += '<button class="pag-btn">&#8250;</button>';
+      document.getElementById('pagBtns').innerHTML = btns;
+    }
+    refreshAll();
+
+    /* ── Tab switching ── */
+    document.querySelectorAll('.tab-link').forEach(function(t) {
+      t.addEventListener('click', function() {
+        document.querySelectorAll('.tab-link').forEach(function(x){ x.classList.remove('active'); });
+        document.querySelectorAll('.tab-pane').forEach(function(x){ x.classList.remove('active'); });
+        t.classList.add('active');
+        document.getElementById('pane-'+t.dataset.tab).classList.add('active');
+      });
+    });
+
+    /* ── Search (filters "all" tab rows) ── */
+    function handleSearch(q) {
+      q = q.toLowerCase();
+      document.querySelectorAll('#tbody-all tr').forEach(function(r) {
+        r.style.display = r.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+      });
+    }
+
+    /* ── View Drawer ── */
+    function openView(id) {
+      var s = DATA.find(function(x){ return x.id===id; }); if (!s) return;
+      var m = CAT_META[s.cat] || CAT_META.ladies;
+
+      document.getElementById('drawerTitle').textContent = s.name;
+      document.getElementById('drawerSub').textContent   = m.label+' — '+s.sub;
+      document.getElementById('drawerEditBtn').onclick   = function(){ editRow(s.id); };
+
+      var bannerHtml = s.image
+        ? '<img src="'+s.image+'" style="width:100%;height:100%;object-fit:cover">'
+        : '<i class="fa-solid '+m.icon+'"></i>';
+
+      document.getElementById('drawerBody').innerHTML =
+        '<div class="dw-banner">'+bannerHtml+'</div>'
+        +'<div class="dw-row"><div class="dw-lbl"><i class="fa-solid fa-scissors"></i> Service</div><div class="dw-val" style="font-weight:700;font-size:16px">'+s.name+'</div></div>'
+        +'<div class="dw-row"><div class="dw-lbl"><i class="fa-solid fa-layer-group"></i> Category</div><div class="dw-val">'+catBadge(s.cat)+'</div></div>'
+        +'<div class="dw-row"><div class="dw-lbl"><i class="fa-solid fa-tags"></i> Sub-Category</div><div class="dw-val">'+s.sub+'</div></div>'
+        +'<div class="dw-row"><div class="dw-lbl"><i class="fa-solid fa-indian-rupee-sign"></i> Price</div><div class="dw-val"><span style="font-family:Playfair Display,serif;font-size:22px;font-weight:700;color:var(--gold-dk)">&#8377;'+Number(s.price).toLocaleString('en-IN')+'</span></div></div>'
+        +'<div class="dw-row"><div class="dw-lbl"><i class="fa-regular fa-clock"></i> Duration</div><div class="dw-val">'+s.duration+'</div></div>'
+        +'<div class="dw-row"><div class="dw-lbl"><i class="fa-solid fa-circle-dot"></i> Status</div><div class="dw-val">'
+          +(s.status
+            ? '<span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#2e7d32;background:#e8f5e9;padding:4px 12px;border-radius:20px"><i class="fa-solid fa-circle" style="font-size:7px"></i> Active</span>'
+            : '<span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#c62828;background:#fce4ec;padding:4px 12px;border-radius:20px"><i class="fa-solid fa-circle" style="font-size:7px"></i> Inactive</span>')
+        +'</div></div>';
+
+      document.getElementById('viewOverlay').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeView() {
+      document.getElementById('viewOverlay').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    /* ── Delete Modal ── */
+    function openDelModal(id) { pendingDelId = id; document.getElementById('delOverlay').classList.add('show'); }
+    function closeDelModal()   { document.getElementById('delOverlay').classList.remove('show'); pendingDelId = null; }
+    function confirmDelete() {
+      if (pendingDelId === null) return;
+      var r = DATA.find(function(x){ return x.id===pendingDelId; });
+      DATA  = DATA.filter(function(x){ return x.id!==pendingDelId; });
+      sessionStorage.setItem('kc_services_data', JSON.stringify(DATA));
+      closeDelModal(); refreshAll();
+      KcozmAdmin.showToast((r ? '"'+r.name+'"' : 'Service')+' deleted.', 'success');
+    }
+    document.getElementById('delOverlay').addEventListener('click', function(e){ if(e.target===this) closeDelModal(); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeView(); closeDelModal(); } });
+  </script>
+</body>
+</html>

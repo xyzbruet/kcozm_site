@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>KCOZM Admin – Offers</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="../../images/favicon.png" />
+  <style>
+    :root {
+      --gold:#c8a040;--gold-dk:#a07828;--gold-lt:#fdf6e4;--gold-glow:rgba(200,160,64,.15);
+      --ink:#1a1a2e;--ink-mid:#4a4a6a;--ink-light:#8888aa;
+      --surface:#fff;--surface-2:#f8f7fc;--border:#ededf5;
+      --radius-sm:8px;--radius-lg:20px;
+      --shadow-card:0 2px 24px rgba(26,26,46,.08);--shadow-btn:0 4px 16px rgba(200,160,64,.32);--t:.18s ease;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:var(--surface-2)}
+    .main-panel{min-width:0;overflow-x:hidden}
+    @keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    @keyframes rowSlide{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+    .kc-page-content{padding:28px 28px 0;flex:1;width:100%;min-width:0}
+    .kc-bc{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:var(--ink-light);margin-bottom:22px;animation:fadeDown .4s ease both}
+    .kc-bc a{color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:opacity var(--t)}
+    .kc-bc a:hover{opacity:.72}
+    .kc-bc .sep{font-size:10px}
+    .kc-card{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);border:1px solid var(--border);overflow:hidden;animation:fadeUp .45s ease both;width:100%;margin-bottom:28px;min-width:0}
+    .kc-card-header{padding:22px 28px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;border-bottom:1px solid var(--border)}
+    .kc-title-block{display:flex;align-items:center;gap:14px}
+    .kc-icon-wrap{width:46px;height:46px;border-radius:var(--radius-sm);background:var(--gold-lt);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .kc-icon-wrap i{color:var(--gold);font-size:19px}
+    .kc-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:var(--ink);margin:0;line-height:1.2}
+    .kc-title span{display:block;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:400;color:var(--ink-light);margin-top:3px}
+    .kc-btn-add{background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:#fff;border:none;padding:10px 22px;border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;box-shadow:var(--shadow-btn);transition:transform var(--t),box-shadow var(--t);white-space:nowrap;text-decoration:none}
+    .kc-btn-add:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(200,160,64,.40)}
+    .kc-toolbar{padding:16px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .kc-search-wrap{position:relative;flex:1;min-width:220px;max-width:400px}
+    .kc-search-wrap .kc-si{position:absolute;top:50%;left:14px;transform:translateY(-50%);color:var(--ink-light);font-size:13px;pointer-events:none}
+    .kc-search{width:100%;padding:9.5px 14px 9.5px 40px;border-radius:50px;border:1.5px solid var(--border);background:var(--surface-2);font-family:'DM Sans',sans-serif;font-size:13.5px;color:var(--ink);outline:none;transition:border-color var(--t),box-shadow var(--t),background var(--t)}
+    .kc-search:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-glow);background:#fff}
+    .kc-search::placeholder{color:var(--ink-light)}
+    .kc-filter-chips{display:flex;gap:6px;flex-wrap:wrap}
+    .kc-chip{padding:5px 14px;border-radius:50px;border:1.5px solid var(--border);background:var(--surface);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--ink-light);cursor:pointer;transition:all var(--t)}
+    .kc-chip:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-lt)}
+    .kc-chip.active{background:var(--gold);border-color:var(--gold);color:#fff}
+    .kc-stat-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-light);background:var(--surface-2);border:1px solid var(--border);padding:6px 16px;border-radius:50px;margin-left:auto;white-space:nowrap}
+    .kc-stat-pill strong{color:var(--gold);font-size:14px}
+    .kc-table-wrap{overflow-x:auto}
+    .kc-table{width:100%;border-collapse:collapse}
+    .kc-table thead th{padding:13px 18px;font-family:'Cormorant Garamond',serif;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-light);background:var(--surface-2);border-bottom:1px solid var(--border);white-space:nowrap}
+    .kc-table thead th:first-child{padding-left:28px}
+    .kc-table thead th:last-child{padding-right:28px}
+    .kc-table tbody tr{border-bottom:1px solid var(--border);transition:background var(--t);animation:rowSlide .3s ease both}
+    .kc-table tbody tr:nth-child(1){animation-delay:.04s}.kc-table tbody tr:nth-child(2){animation-delay:.08s}.kc-table tbody tr:nth-child(3){animation-delay:.12s}.kc-table tbody tr:nth-child(4){animation-delay:.16s}.kc-table tbody tr:nth-child(5){animation-delay:.20s}
+    .kc-table tbody tr:hover{background:#fdf6f9}
+    .kc-table tbody tr:last-child{border-bottom:none}
+    .kc-table tbody td{padding:13px 18px;vertical-align:middle;font-size:13.5px;color:var(--ink-mid)}
+    .kc-table tbody td:first-child{padding-left:28px}
+    .kc-table tbody td:last-child{padding-right:28px}
+    .kc-serial{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;background:var(--surface-2);border:1px solid var(--border);font-size:11px;font-weight:700;color:var(--ink-light)}
+    .kc-img{width:50px;height:50px;border-radius:var(--radius-sm);object-fit:cover;border:2px solid var(--border);transition:transform var(--t),box-shadow var(--t);display:block;cursor:zoom-in}
+    .kc-img:hover{transform:scale(1.1);box-shadow:0 6px 18px rgba(0,0,0,.14)}
+    .kc-img-ph{width:50px;height:50px;border-radius:var(--radius-sm);background:var(--gold-lt);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px}
+    .kc-name{font-weight:600;color:var(--ink);font-size:13.5px}
+    .kc-discount{display:inline-flex;align-items:center;gap:4px;background:var(--gold-lt);color:var(--gold);padding:4px 11px;border-radius:50px;font-size:12px;font-weight:700}
+    .kc-date{font-size:13px;color:var(--ink-mid);white-space:nowrap}
+    .kc-date.expired{color:var(--ink-light);text-decoration:line-through}
+    .kc-status{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:50px;font-size:11.5px;font-weight:600}
+    .kc-status .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+    .kc-status.active{background:#e8f5e9;color:#2e7d32}
+    .kc-status.expired{background:#fff3e0;color:#e65100}
+    .kc-actions{display:flex;align-items:center;gap:8px}
+    .kc-act{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;color:var(--ink-light);transition:background var(--t),border-color var(--t),transform var(--t),color var(--t)}
+    .kc-act:hover{transform:translateY(-2px)}
+    .kc-act.view:hover{background:#e3f2fd;border-color:#90caf9;color:#1565c0}
+    .kc-act.edit:hover{background:#e8f5e9;border-color:#a5d6a7;color:#2e7d32}
+    .kc-act.delete:hover{background:#fce4ec;border-color:#f48fb1;color:#c62828}
+    .kc-empty{text-align:center;padding:64px 20px;display:none}
+    .kc-empty-ring{width:76px;height:76px;border-radius:50%;background:var(--gold-lt);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+    .kc-empty-ring i{color:var(--gold);font-size:30px;opacity:.55}
+    .kc-empty h6{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--ink);margin:0 0 8px}
+    .kc-empty p{font-size:13px;color:var(--ink-light);margin:0}
+    .kc-pagination{padding:16px 28px;border-top:1px solid var(--border);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .kc-pg{display:inline-flex;align-items:center;gap:5px;padding:7px 16px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--surface);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:var(--ink-mid);cursor:pointer;transition:all var(--t)}
+    .kc-pg:hover:not([disabled]){border-color:var(--gold);color:var(--gold);background:var(--gold-lt)}
+    .kc-pg[disabled]{opacity:.38;cursor:not-allowed}
+    .kc-pg.active{background:var(--gold);border-color:var(--gold);color:#fff;box-shadow:var(--shadow-btn)}
+    .kc-pg-info{margin-left:auto;font-size:12.5px;color:var(--ink-light)}
+    /* DELETE MODAL */
+    .kc-overlay{position:fixed;inset:0;background:rgba(26,26,46,.50);backdrop-filter:blur(5px);z-index:9000;display:none;align-items:center;justify-content:center}
+    .kc-overlay.show{display:flex}
+    .kc-del-modal{background:var(--surface);border-radius:var(--radius-lg);padding:38px 34px 30px;width:100%;max-width:390px;text-align:center;box-shadow:0 28px 70px rgba(26,26,46,.24);animation:fadeUp .25s ease both}
+    .kc-del-ring{width:64px;height:64px;border-radius:50%;background:#fce4ec;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+    .kc-del-ring i{color:#c62828;font-size:26px}
+    .kc-del-modal h5{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--ink);margin:0 0 10px}
+    .kc-del-modal p{font-size:13.5px;color:var(--ink-light);margin:0 0 26px;line-height:1.6}
+    .kc-del-row{display:flex;gap:10px}
+    .kc-btn-cancel{flex:1;padding:11px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;color:var(--ink-mid);cursor:pointer;transition:background var(--t)}
+    .kc-btn-cancel:hover{background:var(--surface-2)}
+    .kc-btn-del{flex:1;padding:11px;border:none;border-radius:var(--radius-sm);background:linear-gradient(135deg,#e53935,#b71c1c);font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;color:#fff;cursor:pointer;transition:opacity var(--t),transform var(--t)}
+    .kc-btn-del:hover{opacity:.88;transform:translateY(-1px)}
+  </style>
+</head>
+<body>
+  <div class="main-panel">
+    <div class="kc-page-content">
+      <nav class="kc-bc">
+        <a href="../../index.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <i class="fa-solid fa-chevron-right sep"></i>
+        <span>Offers</span>
+      </nav>
+      <div class="kc-card">
+        <div class="kc-card-header">
+          <div class="kc-title-block">
+            <div class="kc-icon-wrap"><i class="fa-solid fa-tag"></i></div>
+            <h4 class="kc-title">Offers<span>Manage discount offers &amp; promotions</span></h4>
+          </div>
+          <!-- Add Offer now navigates to the form page -->
+          <a href="forms/offer_form.html" class="kc-btn-add"><i class="fa-solid fa-plus"></i> Add Offer</a>
+        </div>
+        <div class="kc-toolbar">
+          <div class="kc-search-wrap">
+            <i class="fa-solid fa-magnifying-glass kc-si"></i>
+            <input type="text" class="kc-search" id="searchInput" placeholder="Search by offer name…" oninput="handleSearch()">
+          </div>
+          <div class="kc-filter-chips">
+            <button class="kc-chip active" onclick="setFilter('all',this)">All</button>
+            <button class="kc-chip" onclick="setFilter('active',this)">Active</button>
+            <button class="kc-chip" onclick="setFilter('expired',this)">Expired</button>
+          </div>
+          <div class="kc-stat-pill">Total &nbsp;<strong id="totalCount">0</strong></div>
+        </div>
+        <div class="kc-table-wrap">
+          <table class="kc-table">
+            <thead><tr>
+              <th style="width:60px">#</th>
+              <th style="width:80px">Banner</th>
+              <th style="width:80px">Offer Img</th>
+              <th>Offer Name</th>
+              <th style="width:110px">Discount</th>
+              <th style="width:140px">Valid Until</th>
+              <th style="width:110px">Status</th>
+              <th style="width:130px">Actions</th>
+            </tr></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+          <div class="kc-empty" id="emptyState">
+            <div class="kc-empty-ring"><i class="fa-solid fa-tag"></i></div>
+            <h6>No offers found</h6>
+            <p>Try a different filter, or click <strong>Add Offer</strong>.</p>
+          </div>
+        </div>
+        <div class="kc-pagination" id="paginationWrap">
+          <button class="kc-pg" id="prevBtn" onclick="changePage(-1)"><i class="fa-solid fa-angle-left"></i> Previous</button>
+          <div id="pageNumbers" style="display:flex;gap:6px"></div>
+          <button class="kc-pg" id="nextBtn" onclick="changePage(1)">Next <i class="fa-solid fa-angle-right"></i></button>
+          <span class="kc-pg-info" id="pageInfo"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete confirm modal (kept here – no form modal needed anymore) -->
+  <div class="kc-overlay" id="deleteOverlay">
+    <div class="kc-del-modal">
+      <div class="kc-del-ring"><i class="fa-solid fa-trash-can"></i></div>
+      <h5>Delete Offer?</h5>
+      <p>This offer will be permanently removed.<br>This action cannot be undone.</p>
+      <div class="kc-del-row">
+        <button class="kc-btn-cancel" onclick="closeDelModal()">Cancel</button>
+        <button class="kc-btn-del" onclick="confirmDelete()">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/shared-components.js"></script>
+  <script>KcozmAdmin.init({activePage:'offers',pageTitle:'Offers',depth:'../../'});</script>
+  <script>
+    /* ── Default seed data ── */
+    var SEED=[
+      {id:1,banner:'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=200&q=80',offerImg:'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=200&q=80',name:'Summer Hair Care Deal',  discount:'20%',validUntil:'31 Mar 2026',status:'active'},
+      {id:2,banner:'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=200&q=80',offerImg:'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=200&q=80',name:'Eye Lift Special Offer', discount:'15%',validUntil:'15 Apr 2026',status:'active'},
+      {id:3,banner:'https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=200&q=80',offerImg:'https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=200&q=80',name:'Monsoon Skincare Bundle',discount:'30%',validUntil:'28 Feb 2026',status:'expired'},
+      {id:4,banner:'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=200&q=80',offerImg:'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=200&q=80',name:'Bridal Glow Package',    discount:'25%',validUntil:'30 Apr 2026',status:'active'},
+      {id:5,banner:'https://images.unsplash.com/photo-1560869713-7d0a29430803?w=200&q=80',   offerImg:'https://images.unsplash.com/photo-1560869713-7d0a29430803?w=200&q=80',   name:'Festival Colour Treat',  discount:'10%',validUntil:'20 Mar 2026',status:'active'},
+      {id:6,banner:'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=200&q=80',offerImg:'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=200&q=80',name:'Winter Spa Special',      discount:'18%',validUntil:'10 Jan 2026',status:'expired'},
+    ];
+
+    /* ── Load from sessionStorage if returning from form page ── */
+    var stored = sessionStorage.getItem('kc_offers_data');
+    var DATA   = stored ? JSON.parse(stored) : SEED;
+    /* Always persist so form page can read it */
+    sessionStorage.setItem('kc_offers_data', JSON.stringify(DATA));
+
+    /* ── Show toast if returning from form submit ── */
+    var toastRaw = sessionStorage.getItem('kc_offers_toast');
+    if (toastRaw) {
+      try {
+        var t = JSON.parse(toastRaw);
+        sessionStorage.removeItem('kc_offers_toast');
+        setTimeout(function(){ KcozmAdmin.showToast(t.msg, t.type); }, 300);
+      } catch(e){}
+    }
+
+    var ROWS=5,page=1,filter='all',query='',list=[],delId=null;
+
+    function applyFilters(){list=DATA.filter(function(r){return(filter==='all'||r.status===filter)&&(!query||r.name.toLowerCase().indexOf(query)>=0);});page=1;render();}
+    function handleSearch(){query=document.getElementById('searchInput').value.toLowerCase().trim();applyFilters();}
+    function setFilter(f,el){filter=f;document.querySelectorAll('.kc-chip').forEach(function(c){c.classList.remove('active');});el.classList.add('active');applyFilters();}
+
+    function render(){
+      var tbody=document.getElementById('tableBody'),empty=document.getElementById('emptyState'),pgWrap=document.getElementById('paginationWrap');
+      document.getElementById('totalCount').textContent=list.length;
+      if(!list.length){tbody.innerHTML='';empty.style.display='block';pgWrap.style.display='none';return;}
+      empty.style.display='none';pgWrap.style.display='flex';
+      var pages=Math.ceil(list.length/ROWS);page=Math.min(page,pages);var s=(page-1)*ROWS;
+      tbody.innerHTML=list.slice(s,s+ROWS).map(function(r,i){
+        var sc=r.status==='active'?'active':'expired',sl=r.status==='active'?'Active':'Expired';
+        var bImg=r.banner?'<img class="kc-img" src="'+r.banner+'" alt="Banner">'  :'<div class="kc-img-ph"><i class="fa-solid fa-image"></i></div>';
+        var oImg=r.offerImg?'<img class="kc-img" src="'+r.offerImg+'" alt="Offer">'  :'<div class="kc-img-ph"><i class="fa-solid fa-tag"></i></div>';
+        return '<tr>'
+          +'<td><span class="kc-serial">'+(s+i+1)+'</span></td>'
+          +'<td>'+bImg+'</td>'+'<td>'+oImg+'</td>'
+          +'<td><span class="kc-name">'+r.name+'</span></td>'
+          +'<td><span class="kc-discount"><i class="fa-solid fa-percent" style="font-size:10px"></i>'+r.discount+'</span></td>'
+          +'<td><span class="kc-date'+(r.status==='expired'?' expired':'')+'">'+r.validUntil+'</span></td>'
+          +'<td><span class="kc-status '+sc+'"><span class="dot"></span>'+sl+'</span></td>'
+          +'<td><div class="kc-actions">'
+          +'<button class="kc-act view" onclick="viewRow('+r.id+')"><i class="fa-solid fa-eye"></i></button>'
+          +'<button class="kc-act edit" onclick="editRow('+r.id+')"><i class="fa-solid fa-pen-to-square"></i></button>'
+          +'<button class="kc-act delete" onclick="openDelModal('+r.id+')"><i class="fa-solid fa-trash"></i></button>'
+          +'</div></td></tr>';
+      }).join('');
+      renderPg(pages);
+    }
+    function renderPg(pages){
+      var nums=document.getElementById('pageNumbers');
+      document.getElementById('prevBtn').disabled=page===1;document.getElementById('nextBtn').disabled=page===pages;
+      nums.innerHTML='';
+      for(var p=1;p<=pages;p++){var b=document.createElement('button');b.className='kc-pg'+(p===page?' active':'');b.textContent=p;b.onclick=(function(pp){return function(){goPage(pp);};})(p);nums.appendChild(b);}
+      var s=(page-1)*ROWS+1,e=Math.min(page*ROWS,list.length);
+      document.getElementById('pageInfo').textContent='Showing '+s+'–'+e+' of '+list.length;
+    }
+    function changePage(d){page=Math.max(1,Math.min(page+d,Math.ceil(list.length/ROWS)));render();}
+    function goPage(p){page=p;render();}
+    function viewRow(id){var r=DATA.find(function(x){return x.id===id;});if(r)KcozmAdmin.showToast(r.name+' · '+r.discount+' off · '+r.validUntil,'info');}
+
+    /* Edit → navigate to form page with ?id= */
+    function editRow(id){
+      window.location.href='forms/offer_form.html?id='+id;
+    }
+
+    /* DELETE */
+    function openDelModal(id){delId=id;document.getElementById('deleteOverlay').classList.add('show');}
+    function closeDelModal(){document.getElementById('deleteOverlay').classList.remove('show');delId=null;}
+    function confirmDelete(){
+      if(delId===null)return;
+      var r=DATA.find(function(x){return x.id===delId;});
+      DATA=DATA.filter(function(x){return x.id!==delId;});
+      sessionStorage.setItem('kc_offers_data',JSON.stringify(DATA));
+      closeDelModal();applyFilters();
+      KcozmAdmin.showToast((r?'"'+r.name+'"':'Offer')+' deleted.','success');
+    }
+    document.getElementById('deleteOverlay').addEventListener('click',function(e){if(e.target===this)closeDelModal();});
+
+    applyFilters();
+  </script>
+</body>
+</html>
